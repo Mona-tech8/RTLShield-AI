@@ -1,0 +1,131 @@
+\chapter{טיפוגרפיה דו-כיוונית ואלגוריתם ה-BiDi}\label{ch:bidi_typography}
+
+\section{עקרונות אלגוריתם הדו-כיווניות (Unicode UAX\#9)}
+התקן המרכזי והיסודי המגדיר את אופן פריסת הטקסט הרב-כיווני במערכות מחשב מודרניות הוא \en{Unicode Standard Annex \#9} \cite{unicode-uax9}. מטרת האלגוריתם היא לקבוע את הסדר הוויזואלי של תווים (\en{Visual Order}) מתוך הסדר הלוגי שבו הם מאוחסנים בזיכרון המחשב (\en{Logical Order}). 
+
+בעוד שסדר האחסון תואם תמיד את סדר הקריאה הטבעי (התו הראשון שנכתב נשמר ראשון), תצוגת התווים על גבי המסך או בדף המודפס משתנה בהתאם לכיווניות השפה.
+
+\subsection{סיווג סוגי הכיווניות (Directional Character Types)}
+האלגוריתם מסווג כל תו ביוניקוד לאחת ממספר קטגוריות כיווניות מוגדרות:
+\begin{enumerate}
+    \item \textbf{סוגים חזקים (\en{Strong Types}):}
+    \begin{itemize}
+        \item \en{L (Left-to-Right):} תווים לטיניים, יווניים, קיריליים וכדומה.
+        \item \en{R (Right-to-Left):} תווים עבריים ורוב סימני הפיסוק הייחודיים לעברית.
+        \item \en{AL (Right-to-Left Arabic):} תווים בכתב הערבי, פרסי, אורדו, ומספרים בכתב ערבי-הודי.
+    \end{itemize}
+    \item \textbf{סוגים חלשים (\en{Weak Types}):}
+    \begin{itemize}
+        \item \en{EN (European Number):} ספרות אירופיות רגילות (0--9).
+        \item \en{ES (European Number Separator):} סימני פלוס ומינוס המשמשים במספרים.
+        \item \en{ET (European Number Terminator):} סימני אחוזים (\en{\%}) ומטבעות (\en{\$}, \en{€}).
+        \item \en{AN (Arabic Number):} ספרות ערביות מזרחיות.
+        \item \en{CS (Common Number Separator):} נקודה עשרונית, פסיק מפריד אלפים ונקודתיים.
+    \end{itemize}
+    \item \textbf{סוגים ניטרליים (\en{Neutral Types}):}
+    \begin{itemize}
+        \item \en{B (Paragraph Separator):} מעבר פסקה מפורש.
+        \item \en{S (Segment Separator):} טאב ומפרידי שדות.
+        \item \en{WS (Whitespace):} רווחים רגילים בין מילים.
+        \item \en{ON (Other Neutral):} רוב סימני הפיסוק הכלליים, סוגריים עגולים, מרובעים ומסולסלים, מקפים, וסימנים גרפיים.
+    \end{itemize}
+\end{enumerate}
+
+\section{מעבדת כשלי כיווניות: אבחון ויזואלי לפני ואחרי (BiDi Error Lab)}
+כדי להמחיש את המעבר מאי-סדר להבחנה חדה (\en{"From Chaos to Clarity"}), איור~\ref{fig:bidi_error_lab} מציג אבחון ויזואלי מוגדל של ארבעת כשלי הכיווניות המרכזיים במסמך.
+
+\begin{figure}[htbp]
+\centering
+\begin{tcolorbox}[colback=white,colframe=rtlslate,arc=2mm,boxrule=0.6pt,center]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/generated/bidi_error_lab.pdf}
+\end{tcolorbox}
+\caption{מעבדת שגיאות \en{BiDi}: השוואת אבחון דו-טורית מוגדלת בין מצב כאוס (לפני תיקון, באדום) למצב בהירות (אחרי תיקון סמנטי, בירוק/כחול)}\label{fig:bidi_error_lab}
+\end{figure}
+
+כפי שמודגם באיור~\ref{fig:bidi_error_lab}:
+\begin{enumerate}
+    \item \textbf{שיבוש בטוקן גרסה ונתיב:} במצב הבלתי מבודד, ספרות הגרסה והסוגריים נהפכים בעקבות הטקסט העברי. לאחר בידוד ב-\en{\textbackslash en\{\dots\}}, הרצף הלטיני נשמר משמאל לימין ללא סטייה.
+    \item \textbf{שבירת אותיות בערבית:} ללא מעצב הגופנים הייעודי, אותיות המילה נפרדות לגליפים מקוטעים. לאחר הפעלת \en{\textbackslash ar\{\dots\}} עם \en{HarfBuzz}, האותיות מתחברות באופן מושלם.
+    \item \textbf{כתובת \en{URL} בלתי מבודדת:} הכתובת סובלת מהיפוך לוכסנים וגלישת שוליים. עטיפתה ב-\en{\textbackslash enurl\{\dots\}} מבטיחה גופן מונוספייס לטיני ושבירה תקנית.
+    \item \textbf{שבירת מונח רב-מילים בסביבה ערבית:} המונח הלועזי נשבר בין שתי שורות והנקודה קופצת. שימוש ב-\en{\textbackslash en\{\dots\}} מבודד שומר על שלמותו בקצה השורה.
+\end{enumerate}
+
+\section{רב-לשוניות שמית וגבולות גופנים ב-HarfBuzz}
+שילוב של שתי שפות שמיות הנכתבות מימין לשמאל — עברית וערבית — בתוך אותו מסמך מייצר אתגר כפול. למרות ששתיהן שפות \en{RTL}, הדרישות הטיפוגרפיות שלהן שונות מהותית:
+\begin{itemize}
+    \item \textbf{הכתב העברי:} כתב מרובע בעל אותיות מבודדות שאינן מתחברות זו לזו, הדורש טיפול ממוקד בעיקר בניקוד ובטעמי המקרא בעת הצורך.
+    \item \textbf{הכתב הערבי:} כתב רהוט (\en{cursive}) שבו חיבור האותיות הוא הכרח מוחלט, והגליפים משנים את צורתם לפי מיקומם ברצף המילה.
+\end{itemize}
+
+כאשר מנוע \en{LuaLaTeX} מנסה לרנדר ביטוי בערבית תחת גופן עברי (כגון \en{David}) שאינו כולל טבלאות \en{GSUB/GPOS} מתאימות לשפה הערבית, המנוע מבצע "נסיגה" (\en{fallback}) לגליפים בסיסיים מבודדים. רק הגדרה מפורשת של גבול שפה באמצעות \en{\textbackslash ar\{\dots\}} מאלצת את המנוע להחליף לגופן \en{Arial} עם \en{Renderer=HarfBuzz, Script=Arabic}, ובכך שומרת על שלמות החיבורים.
+
+\section{תווי בידוד ביוניקוד (FSI, PDI, LRI, RLI) מול גבולות מקרו ב-LaTeX}
+אחת התוספות החשובות ביותר לתקן יוניקוד 6.3 ואילך הייתה הגדרת תווי בקרה ייעודיים לבידוד כיווני (\en{Directional Isolate Controls}):
+\begin{itemize}
+    \item \en{LRI (Left-to-Right Isolate - U+2066):} פותח מקטע מבודד הנקרא משמאל לימין.
+    \item \en{RLI (Right-to-Left Isolate - U+2067):} פותח מקטע מבודד הנקרא מימין לשמאל.
+    \item \en{FSI (First Strong Isolate - U+2068):} פותח מקטע מבודד שכיווניותו נקבעת אוטומטית לפי התו החזק הראשון שמופיע בתוכו.
+    \item \en{PDI (Pop Directional Isolate - U+2069):} סוגר את המקטע המבודד ומחזיר את מצב הכיווניות לקדמותו.
+\end{itemize}
+
+הגישה המיושמת במחלקת \en{rtlshield.cls} איננה הזרקת תווי יוניקוד גולמיים, אלא בידוד ברמת המקרו של \LaTeX{} באמצעות חבילת \en{Babel} \cite{bezos-babel-bidi}:
+
+\begin{ltrcode}
+% Macro boundary isolation vs Unicode control characters
+\DeclareRobustCommand{\en}[1]{%
+  \texorpdfstring{%
+    \leavevmode%
+    \foreignlanguage{english}{%
+      \hyphenpenalty=10000%
+      \exhyphenpenalty=10000%
+      #1%
+    }%
+  }{#1}%
+}
+\end{ltrcode}
+
+\section{טקסונומיית פגמי טיפוגרפיה תלת-לשונית}
+בטבלה~\ref{tab:defect_taxonomy} מוצגת טקסונומיה מפורטת של הפגמים הטיפוגרפיים הנפוצים ביותר, השפעתם והמענה הייעודי במערכת.
+
+\begin{table}[htbp]
+\centering
+\caption{טקסונומיית ליקויי כיווניות וטיפוגרפיה תלת-לשונית ב-\en{LuaLaTeX}}\label{tab:defect_taxonomy}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{l p{3.8cm} p{4.2cm} l}
+\toprule
+\textbf{סוג הליקוי} & \textbf{תיאור התקלה} & \textbf{השלכה טיפוגרפית} & \textbf{חומרה} \\
+\midrule
+\en{Unwrapped LTR} & ביטוי לטיני ללא מעטפת \en{\textbackslash en\{\dots\}} & נקודות וסוגריים קופצים לקצה השגוי & קריטי \\
+\en{Broken Arabic} & טקסט ערבי ללא מעצב \en{HarfBuzz} & ניתוק אותיות והצגת גליפים מבודדים & קריטי \\
+\en{Raw URL} & שימוש ישיר בכתובת רשת בטקסט \en{RTL} & היפוך מקטעי הכתובת ושבירת קישור & גבוהה \\
+\en{Unguarded TikZ} & דיאגרמת \en{TikZ} ללא סביבת \en{LTR} & היפוך כיווני חיצים וקואורדינטות & גבוהה \\
+\en{Overfull HBox} & גלישת שורה עקב מילים ארוכות בלועזית & טקסט חורג מרוחב הדף לשוליים & בינונית \\
+\en{Font Script Fallback} & שימוש בגופן עברי עבור טקסט לטיני & גליפים לא מותאמים וריווח אותיות לקוי & נמוכה \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{דוגמת קוד: בידוד וטקסט ערבי תקני}
+להלן דוגמה מעשית לטקסט ערבי רב-שורתי המשולב באמצעות סביבת \en{arabicsample}:
+
+\begin{arabicsample}
+إن حماية النصوص ثنائية الاتجاه وتأمين المستندات الأكاديمية يتطلب تكاملاً دقيقاً بين محركات التشكيل الحديثة وموزعات الخطوط الحاسوبية. إن استخدام محرك \en{HarfBuzz} يضمن الاتصال الطبيعي للحروف العربية وتوضع علامات الترقيم في موضعها الصحيح دون أي تشويه أو انقطاع في سياق الطباعة متعددة اللغات.
+\end{arabicsample}
+
+\section{אתגר זיהוי שגיאות: האם תצליח לזהות את הבאג? (Can You Spot the Bug?)}
+כחלק מהוראה אינטראקטיבית ודיאגנוסטיקה מעשית, מוצג באיור~\ref{fig:spot_the_bug} אתגר בלשי מתוך ממצאי הבדיקה האמיתיים של הפרויקט:
+\begin{enumerate}
+    \item \textbf{אתגר א' (DEF-PROTO-001):} היפוך נקודה עוקבת בסיום משפט עברי הכולל מונח אנגלי. הקורא מתבקש לזהות מדוע הנקודה קפצה לצד ימין וכיצד נעילת \en{\textbackslash mbox} פותרת זאת.
+    \item \textbf{אתגר ב' (DEF-INC-001):} כשל גבולות גופן בערבית בו מהדר \en{LuaLaTeX} מסיים בהצלחה ללא שגיאות, אך האותיות מנותקות לחלוטין עקב היעדר טבלאות \en{GSUB} בגופן העברי.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tcolorbox}[colback=white,colframe=rtlslate,arc=2mm,boxrule=0.6pt,center]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/generated/can_you_spot_the_bug.pdf}
+\end{tcolorbox}
+\caption{אתגר בלשי טיפוגרפי (\en{Can You Spot the BiDi Bug?}): אבחון מעמיק של פגמים אותנטיים, שורש הכשל ביוניקוד, והתיקון המאומת}\label{fig:spot_the_bug}
+\end{figure}
+

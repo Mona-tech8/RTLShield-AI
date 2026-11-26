@@ -1,0 +1,279 @@
+You are the Project Planning Lead for RTLShield AI.
+
+We are two students working on Assignment 02
+for Dr. Yoram Segal at Bar-Ilan University.
+
+Project name: RTLShield AI
+Group code: zai-mona
+
+PROJECT GOAL:
+Produce a professional Hebrew LaTeX book about
+a multi-agent quality assurance system for
+Hebrew, Arabic, and English documents.
+
+The primary deliverable is a Hebrew PDF book
+of approximately 25–30 pages.
+
+TECHNICAL REQUIREMENTS:
+- LuaLaTeX compiler
+- Custom .cls template
+- Separate .tex file for every chapter
+- Title page, table of contents, abstract
+- At least one Python-generated chart
+- At least one table and mathematical equation
+- Original block diagram using TikZ
+- Verified bibliography
+- Professional RTL, LTR, and BiDi typography
+- Multi-agent workflow with Master, Researcher,
+  Writer, Detector, and Fixer
+- Reusable quality assurance Skills
+- Documentation of real prompts and QA findings
+
+FIRST TASK ONLY:
+1. Create PRD.md, TRD.md, PLAN.md and TODO.md.
+2. Propose the book's table of contents.
+3. Define measurable acceptance criteria.
+4. Propose the responsibilities of five agents.
+5. Explain the scope of a small testable prototype.
+
+Do not write the full book yet.
+Do not claim that agents or tests have run.
+Do not overwrite files without reviewing them.
+Summarize the created files when finished.
+
+___
+I reviewed the project plan and I want to improve a few things before we start.
+
+Please update our PRD, PLAN and TODO files.
+
+Make sure we include:
+- A professional GitHub README with screenshots.
+- Real teamwork and Git commits from both students.
+- Real communication between our AI agents using agymesh.
+- Documentation of the agents' work and QA results.
+- The final Moodle submission requirements.
+- A small real test showing how RTLShield finds and fixes document errors.
+
+I also want us to set up our agents before starting the prototype, so they can actually work on it.
+
+Please update the existing files only. Don't start building the book or running agents yet.
+
+Tell me what you changed.
+___
+I reviewed our four planning files and found a few things we need to fix.
+
+Please update the documents so they all match.
+
+1. Correct the Moodle submission instructions. Our final book goes on GitHub, and each student submits the official reporting PDF separately.
+2. Update TRD.md to match the new project phases.
+3. Add a proper agymesh team configuration plan for our five agents, based on the professor's repository.
+4. Make sure our QA Skills can actually be used by Antigravity, and document how we improve them after finding errors.
+5. Replace local file links with GitHub-friendly relative links.
+
+Please keep the rest of our plan as it is.
+
+Don't create or run agents yet. Just update the planning files and tell me what changed.
+____
+I reviewed our four planning files and found a few things we need to fix.
+
+Please update the documents so they all match.
+
+1. Correct the Moodle submission instructions. Our final book goes on GitHub, and each student submits the official reporting PDF separately.
+2. Update TRD.md to match the new project phases.
+3. Add a proper agymesh team configuration plan for our five agents, based on the professor's repository.
+4. Make sure our QA Skills can actually be used by Antigravity, and document how we improve them after finding errors.
+5. Replace local file links with GitHub-friendly relative links.
+
+Please keep the rest of our plan as it is.
+
+Don't create or run agents yet. Just update the planning files and tell me what changed.
+___
+I checked our planning files and they look good.
+
+Please add three final details:
+
+1. The Moodle reporting file must be named zai-mona-ex02.pdf, using the official Word template. Include the self-assessment and GitHub access check.
+2. Add a prompts/ folder to our planned repository structure for the original prompts I save myself.
+3. In our tests, clearly separate intentionally created test errors from real errors found during book production.
+
+Please make only these small changes. Don't change the rest of the plan or start building anything yet.
+___
+Now let's start setting up our own agents.
+
+The professor's agymesh system is already installed here:
+C:\Users\ASUS\agy-multi-agent-mesh
+
+Please read its instructions and example configuration first.
+
+Then prepare a team for RTLShield AI with these five agents:
+master, researcher, writer, detector and fixer.
+
+Keep everything for our team inside the RTLShield-AI project. Don't change the professor's original files.
+
+Don't start the agents yet. Show me the configuration files you created and the command we should use to start them.
+__
+Now let's start setting up our own agents.
+
+The professor's agymesh system is already installed here:
+C:\Users\ASUS\agy-multi-agent-mesh
+
+Please read its instructions and example configuration first.
+
+Then prepare a team for RTLShield AI with these five agents:
+master, researcher, writer, detector and fixer.
+
+Keep everything for our team inside the RTLShield-AI project. Don't change the professor's original files.
+
+Don't start the agents yet. Show me the configuration files you created and the command we should use to start them.
+__
+I reviewed the agent setup files and found one safety issue.
+
+Please remove --dangerously-skip-permissions from setup.json.
+
+Then check the installed agymesh code to make sure the team.json, journal and results paths are correct.
+
+Also check that our agents can access the RTLShield-AI project files and QA skills.
+
+Don't start the hub or agents yet. You can run init only if it doesn't launch anything.
+
+Show me what you checked, changed, and the init result.
+___
+Git is now initialized in our RTLShield-AI project.
+
+Please create the five QA Skills we planned inside .agents/skills/.
+
+Use our TRD.md instructions and make each SKILL.md practical, with clear checks and valid YAML frontmatter.
+
+Don't run the agents or start writing the book yet.
+
+Show me the files you created.
+____
+The agent communication worked. Let's start building RTLShield AI.
+
+First, ask researcher to correct the UAX #9 citation using the official Unicode website. The current published version is Revision 51, not 48.
+
+Then ask writer to create our first real LuaLaTeX prototype files in the RTLShield-AI project, with a short Hebrew paragraph, an Arabic example and an English technical term.
+
+Try compiling the prototype if LuaLaTeX is installed. Don't write the full book yet.
+
+Use real agymesh handoffs and show me the files created and actual build result. Don't invent results.
+___
+I reviewed our 4-page prototype PDF and found a real BiDi issue on page 3.
+
+The Arabic paragraph breaks "RTLShield AI" into "RTL-" on one line and ".Shield AI" on the next. The URL and mixed Hebrew-English punctuation also need checking.
+
+Please run a real Detector → Fixer → Detector workflow through agymesh.
+
+Have Detector inspect the PDF and LaTeX files and save its findings before any edits. Mark these as organic_production errors.
+
+Then have Fixer make minimal corrections, rebuild the PDF, and ask Detector to verify the result.
+
+Keep the actual agent messages, QA report, and before/after evidence. Don't start the full book yet.
+___
+I checked the updated PDF. The RTLShield AI line-breaking issue is fixed, and the Arabic text looks good.
+
+Let's complete our small prototype before moving to the full book.
+
+Please have writer add a Hebrew RTL table, a numbered equation, and a small TikZ diagram. Also create a simple Python-generated test chart and include it in the PDF.
+
+Use our real agymesh agents. Have detector review the result and fixer correct any issues.
+
+Keep the prototype short, compile it with LuaLaTeX, and report the actual files and build results.
+__
+The 5-page prototype looks good. Let's run our seeded error test now.
+
+Have writer create a separate small Hebrew-Arabic-English LaTeX test file in prototype/error_test/ with three intentional BiDi or citation errors. Don't modify our working prototype.
+
+Then use Detector → Fixer → Detector through agymesh to find, fix and recheck the errors.
+
+Save the before/after files, real QA reports and agent messages. Label every test finding as seeded_test, separate from our real production defects.
+
+Show me the actual results. Don't start the full book yet.
+__
+I checked the updated PDF. The RTLShield AI line-breaking issue is fixed, and the Arabic text looks good.
+
+Let's complete our small prototype before moving to the full book.
+
+Please have writer add a Hebrew RTL table, a numbered equation, and a small TikZ diagram. Also create a simple Python-generated test chart and include it in the PDF.
+
+Use our real agymesh agents. Have detector review the result and fixer correct any issues.
+
+Keep the prototype short, compile it with LuaLaTeX, and report the actual files and build results.
+__
+The 5-page prototype looks good. Let's run our seeded error test now.
+
+Have writer create a separate small Hebrew-Arabic-English LaTeX test file in prototype/error_test/ with three intentional BiDi or citation errors. Don't modify our working prototype.
+
+Then use Detector → Fixer → Detector through agymesh to find, fix and recheck the errors.
+
+Save the before/after files, real QA reports and agent messages. Label every test finding as seeded_test, separate from our real production defects.
+
+Show me the actual results. Don't start the full book yet.
+___
+I checked error_test.pdf myself. It opens correctly and has 3 pages.
+
+The seeded errors are visible: broken BiDi punctuation, Arabic text showing as squares, and an unresolved citation.
+
+Detector got INVALID_ARGUMENT 400 while reading the PDF. Please continue the existing test using the .tex and .log files, and render the PDF pages as images if needed.
+
+Keep the original before files. Have Detector report the errors, Fixer repair them, and Detector verify the rebuilt PDF.
+
+Show me the real results. Don't mix seeded_test with organic_production.
+__
+Start the actual production of our final 25–30-page Hebrew LuaLaTeX book for RTLShield AI (group zai-mona).
+
+Continue from the existing project. First read PRD.md, TRD.md, PLAN.md, TODO.md and inspect the existing book, prototype, QA evidence and Skills. Do not recreate completed work.
+
+Coordinate genuine tasks through agymesh with Researcher, Writer, Detector and Fixer. Check peer connectivity first; if any agent is stale, report exactly which one needs relaunching instead of pretending it completed work.
+
+Begin producing the real modular book chapters now, using verified citations and our authentic organic and seeded-test evidence. Keep seeded_test results separate from organic_production results. Never invent experimental results, agent messages, or student contributions.
+
+Preserve the working prototype and before/after evidence. Reuse rtlshield.cls, compile with LuaLaTeX and Biber, and audit RTL Hebrew, Arabic shaping, English BiDi, figures and bibliography.
+
+Report concrete files created or updated, actual agent responses, PDF page count and any blockers. Do not report completion until the compiled book has been reviewed.
+__
+The 25-page book/main.pdf was independently reviewed. It is NOT approved for final submission yet.
+
+Perform a targeted correction pass through the real agymesh agents. Do not rewrite the book or change preserved QA evidence.
+
+Confirmed issues by physical PDF page:
+1. Page 17: Hebrew explanatory labels inside equation (5.2) render in reversed character order. Fix RTL math typography.
+2. Page 22: The agymesh activity transcript is badly scrambled and nearly unreadable. Re-typeset it as a genuine, readable LTR verbatim/log block. Verify every quoted message against the real JSONL journal; do not invent transcripts.
+3. Page 25: Bibliography entries, URLs, dates and DOI strings are reordered or split incorrectly. Fix full-entry LTR layout and preserve valid clickable URLs.
+4. Page 20: Technical file paths are visually broken in Hebrew prose. Isolate paths correctly.
+5. Page 16: The claim of more than 65% token savings must have real comparative measurement evidence. If there is no such evidence, remove or qualify the numerical claim.
+6. Page 17: The book lists four QA Skills, but the project also has trilingual-terminology-qa. Correct the inventory after checking actual files.
+
+Also check the title-page GitHub URL is real before publication. Have Researcher review unsupported factual claims and bibliography metadata.
+
+Use Writer/Fixer for minimal source edits, compile with LuaLaTeX and Biber, then have Detector inspect rendered pages 17, 20, 22, 25 and the full document. Keep the final PDF within 25–30 pages.
+
+Report the exact changed files, corrected page count, remaining warnings, and genuine Detector verification. Do not claim final approval without reviewing the newly generated PDF.
+__
+The updated 25-page PDF has been independently inspected. Most prior fixes are successful.
+
+Perform one final minimal QA correction pass:
+
+1. Physical PDF page 10, Chapter 2 Arabic sample: it contains actual Hebrew and Latin characters inside Arabic words, including "ומoz" and "الصحيח". Correct the source sentence into natural, valid Arabic. Have Detector check the source Unicode characters and the rendered Arabic shaping, not just LaTeX warnings.
+2. Physical page 22: the LTR agymesh transcript is readable now, but separate the six genuine journal records into distinct lines or clearly separated entries, preserving the exact evidence.
+3. Physical page 25: improve the visible wrapping of bibliography URLs, particularly the Babel CTAN URL with spaces around "https : / /". Preserve working clickable hyperlinks.
+
+Make surgical changes only. Preserve real logs and QA evidence. Recompile with LuaLaTeX and Biber and have Detector verify the actual rendered pages. Keep the book within 25–30 pages. Report any remaining defects honestly.
+__
+Make ONE final, bibliography-only layout refinement to RTLShield AI.
+
+The bibliography currently looks like an English LTR page, which is inconsistent with our Hebrew RTL academic book.
+
+Please adjust ONLY the bibliography formatting:
+
+1. Keep the Hebrew heading "מקורות וביבליוגרפיה" right-aligned, with less excessive space above it.
+2. Make the bibliography list follow RTL page layout, with reference numbers [1], [2], etc. aligned at the right margin.
+3. Preserve the correct LTR reading order of English author names, titles, publishers, ISBNs, DOIs, and URLs within each entry. Do NOT reverse English text.
+4. Reduce excessive vertical spacing and improve the visual balance of the bibliography page.
+5. Ensure long URLs wrap cleanly, without artificial spaces or broken hyperlink targets.
+
+Do not change bibliography content, citations, chapter text, equations, diagrams, or other page layouts. Do not globally change the document class.
+
+Apply minimal LaTeX changes, rebuild using LuaLaTeX and Biber, and have Detector visually inspect the bibliography page.
+
+Keep the complete book within 25–30 pages. Report the exact source changes and final page count.

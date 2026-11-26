@@ -1,0 +1,49 @@
+\chapter{ארכיטקטורת מנוע LuaLaTeX ועיצוב גופנים}\label{ch:lualatex_architecture}
+
+\section{האבולוציה מ-pdfTeX ל-LuaLaTeX}
+במשך עשרות שנים, מנוע \en{pdfTeX} שימש כעמוד השדרה של קהילת \LaTeX{} העולמית. המנוע הצטיין בהפקה מהירה ויציבה של מסמכי \en{PDF}, אך נבנה סביב מגבלות ארכיטקטוניות של שנות ה-80 וה-90 \cite{knuth-texbook}:
+\begin{itemize}
+    \item מערך תווים מוגבל ל-8 סיביות (256 תווים לכל גופן).
+    \item תלות בטבלאות מיפוי חיצוניות לקובצי \en{UTF-8} מרובי בתים (\en{inputenc}).
+    \item היעדר גישה ישירה למבני הנתונים הפנימיים של המהדר בזמן אמת.
+    \item חוסר תמיכה בתכונות מתקדמות של גופני \en{OpenType} מודרניים.
+\end{itemize}
+
+מנוע \en{LuaLaTeX} \cite{luatex-manual} פותח מתוך מטרה לחולל מודרניזציה יסודית בליבת \TeX{}. על ידי שילוב מפרש פנימי של שפת \en{Lua}, המנוע מעניק למפתח שליטה חסרת תקדים בכל שלבי העיבוד הטיפוגרפי \cite{mittelbach-latex-companion}.
+
+\section{ארכיטקטורת Node Filters ו-Callbacks}
+ב-\en{LuaLaTeX}, כל מסמך מיוצג פנימית כרשימה מקושרת של צמתים (\en{Node List}). כל אות, רווח, תיבה, קו או מעבר שורה הם אובייקטים עצמאיים בזיכרון המנוע. 
+
+באמצעות מערכת ה-\en{Callbacks}, ניתן להזריק קוד \en{Lua} בנקודות מפתח של תהליך הבנייה:
+\begin{enumerate}
+    \item \en{\texttt{process\_input\_buffer}}: יירוט וטיפול במחרוזות הקלט לפני ניתוח התחביר של \TeX{}.
+    \item \en{\texttt{pre\_linebreak\_filter}}: גישה לרשימת הצמתים לפני שאלגוריתם שבירת השורות של קנות' מופעל. שלב זה מאפשר לשנות גדלי רווחים, להחליף גליפים, או להזריק מידע כיווניות.
+    \item \en{\texttt{post\_linebreak\_filter}}: בדיקה של השורות המעומדות לאחר חלוקה לפסקאות.
+    \item \en{\texttt{buildpage\_filter}}: בקרה על מיקום כותרות, טבלאות ואיורים במעבר בין דפים.
+\end{enumerate}
+
+גמישות זו מאפשרת לחבילת \en{Babel} לבצע טיפול דו-כיווני מתקדם ברמת המנוע (\en{bidi=basic}), ללא צורך במעקפים מסורבלים שאפיינו מערכות ישנות.
+
+\section{מנוע עיצוב הגופנים HarfBuzz}
+עבור שפות שמיות מורכבות, ובראש ובראשונה השפה הערבית, היכולת הבסיסית של \TeX{} להציב גליפים במרווחים קבועים איננה מספקת כלל. כאן נכנס לתמונה מנוע \en{HarfBuzz} \cite{harfbuzz-engine}, מנוע עיצוב טקסט (\en{Text Shaping Engine}) בקוד פתוח המשמש את כל מערכות ההפעלה, הדפדפנים והיישומים הגרפיים המובילים בעולם.
+
+מעצב הגופנים מבצע שתי פעולות קריטיות:
+\begin{enumerate}
+    \item \textbf{החלפת גליפים (\en{Glyph Substitution - GSUB}):} זיהוי הקשר האותיות והחלפת צורת האות הבסיסית בצורה תחילית, אמצעית, סופית, או ליגטורה מורכבת (\en{Ligature}).
+    \item \textbf{מיקום גליפים (\en{Glyph Positioning - GPOS}):} חישוב נקודות עגינה מדויקות לסימני ניקוד ותנועות (\en{Diacritics}) מעל או מתחת לאותיות, והתאמת רווחים עדינים (\en{Kerning}).
+\end{enumerate}
+
+במחלקת \en{rtlshield.cls}, מוגדר מעצב \en{HarfBuzz} באופן מפורש עבור כל שפה וגופן:
+
+\begin{ltrcode}
+\textbackslash babelfont[arabic]{rm}[Renderer=HarfBuzz,Script=Arabic,Language=Default]{Arial}
+\textbackslash babelfont[hebrew]{rm}[Renderer=HarfBuzz,Script=Hebrew,Language=Default]{David}
+\textbackslash babelfont[english]{rm}[Renderer=HarfBuzz,Script=Latin,Language=Default]{Times New Roman}
+\end{ltrcode}
+
+הגדרה מפורשת זו מונעת מצב שבו גופן לטיני ינסה לעבד טקסט עברי או ערבי ללא טבלאות מתאימות, או להפך.
+
+\section{הרחבות מיקרו-טיפוגרפיה (Microtype Expansion)}
+אחד היתרונות הבולטים של \en{LuaLaTeX} בהפקת ספרים אקדמיים הוא התמיכה במיקרו-טיפוגרפיה. באמצעות מתיחה והתכווצות זעירה של גליפים (\en{Font Expansion}) ובליטת סימני פיסוק מעבר לגבולות השוליים (\en{Margin Kerning / Protrusion}), המנוע מייצר עמודים הומוגניים בעלי "אפור טיפוגרפי" מאוזן ומונע פסקאות בעלות "נהרות של לבן" הנובעות מהפרשי רווחים קיצוניים בין מילים.
+
+במסמך זה הוגדר ערך \en{\textbackslash emergencystretch=3em} המאפשר למנוע מרחב תמרון מבוקר עבור שורות מורכבות המכילות מונחים לועזיים ארוכים, ובכך מצמצם לאפס את חריגות השוליים (\en{Overfull \textbackslash hbox}).

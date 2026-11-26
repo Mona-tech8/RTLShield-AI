@@ -1,0 +1,35 @@
+\documentclass{../../book/rtlshield}
+
+\usepackage[backend=biber,style=numeric,sorting=none,language=english]{biblatex}
+\addbibresource{error_test_refs.bib}
+
+\title{\mbox{מסמך בדיקת שגיאות מוזרעות:} \en{\mbox{RTLShield AI}}}
+\author{צוות \en{\mbox{zai-mona}}}
+\date{\en{2026-11-22}}
+
+\begin{document}
+
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+
+\mainmatter
+\chapter{בדיקת זיהוי ותיקון שגיאות מוזרעות (\en{Seeded Error Test})}
+\label{ch:seeded-error-test}
+
+% SEEDED DEFECT 1 (BiDi Unisolated LTR with version/parentheses & path inside RTL prose):
+% Unwrapped inline English technical token with version, parentheses, and path: RTLShield-Engine v2.4 (beta-1) at config/bidi-rules.yaml:42
+במסגרת בדיקת האימות של מערכת \en{\mbox{RTLShield AI}}, אנו בוחנים שילוב של מזהה רכיב טכני באנגלית ללא בידוד כיווני מתאים: RTLShield-Engine v2.4 (beta-1) בקובץ ההגדרות config/bidi-rules.yaml:42 בתוך משפט עברי, מצב הגורם להיפוך סדר הסוגריים והמספרים לפי אלגוריתם הדו-כיווניות \cite{unicode-uax9}.
+
+% SEEDED DEFECT 2 (Unisolated Arabic phrase معالجة اللغات الطبيعية وضمان الجودة inside Hebrew RTL without \ar{...}):
+בפסקה השנייה אנו בוחנים שילוב של ביטוי בערבית ללא פקודת העטיפה הייעודית \en{\texttt{\textbackslash ar\{...\}}} לשפה הערבית: معالجة اللغات الطبيعية وضمان الجودة, לצד ביטוי תקין לשם השוואה \ar{نظام ضمان الجودة}.
+
+% SEEDED DEFECT 3 (Undefined BibLaTeX citation key \cite{luatex-manual-missing-2025}):
+לסיום, אנו מפנים למקור ביבליוגרפי שאינו מוגדר בקובץ המקורות \cite{luatex-manual-missing-2025} כדי לוודא שסוכן הבדיקה מזהה מפתחות ציטוט חסרים ביומן הבנייה.
+
+\begin{otherlanguage}{english}
+\printbibliography[title={\foreignlanguage{hebrew}{ביבליוגרפיה}}]
+\end{otherlanguage}
+
+\end{document}

@@ -1,0 +1,93 @@
+\chapter{בדיקת אב-טיפוס: טיפוגרפיה דו-כיוונית ב-\en{LuaLaTeX}}
+\label{ch:proto-sample}
+
+מערכת \en{\mbox{RTLShield AI}} נועדה להבטיח אבטחת איכות אוטומטית ומדויקת למסמכים טכניים ואקדמיים רב-לשוניים המשלבים עברית, ערבית ואנגלית. כאשר משלבים ביטויים טכניים באנגלית כגון \en{Bidirectional Isolate (\mbox{LRI/PDI})} או מזהי גרסה דוגמת \en{\mbox{v2.4 (beta)}} בתוך פסקה בעברית, אלגוריתם הדו-כיווניות של יוניקוד \en{(Unicode Bidirectional Algorithm --- \mbox{UAX \#9})} עלול לשייך תווים ניטרליים וסוגריים לכיוון הפסקה העוטפת אם אינם מבודדים היטב. לפיכך, בידוד מפורש של רצפים משמאל-לימין (\en{LTR}) באמצעות הפקודה \en{\texttt{\textbackslash en\{...\}}} והפניה לתקן המעודכן \cite{unicode-uax9} מונעים שיבושי פיסוק והיפוך סוגריים.
+
+מעבר לעברית ולאנגלית, מנוע העיצוב \en{HarfBuzz} ב-\en{LuaLaTeX} תומך בעיצוב אותיות מחוברות (\en{Contextual Glyph Shaping}) בכתב הערבי ללא ניתוק בין צורות תחילית, אמצעית וסופית. לדוגמה, הביטוי הערבי המשולב בתוך המשפט העברי \ar{معالجة اللغات الطبيعية وضمان الجودة} מדגים חיבור אותיות תקין ורציף מצד ימין לצד שמאל לצד מונחים באנגלית כגון \en{\mbox{Renderer=HarfBuzz}} וכתובות רשת כגון \en{\url{https://www.unicode.org/reports/tr9/tr9-51.html}.}
+
+\begin{arabicsample}
+هذا نص تجريبي باللغة العربية يوضح دقة اتصال الحروف وتشكيل الكلمات باستخدام محرك \en{\mbox{HarfBuzz}} داخل نظام \en{\mbox{RTLShield AI}}.
+\end{arabicsample}
+
+\section{טבלה תלת-לשונית ומודל איכות מתמטי}
+\label{sec:proto-table-math}
+
+כדי למנוע כשלי עימוד נפוצים במסמכים רב-לשוניים, טבלה~\ref{tab:proto-bidi-rules} מסכמת את כללי הבידוד והעיצוב המרכזיים המיושמים במחלקת המסמך \en{\texttt{rtlshield.cls}} עבור עברית, ערבית ואנגלית. כל תא בטבלה~\ref{tab:proto-bidi-rules} המכיל פקודות או מזהים טכניים באנגלית עטוף באופן מפורש בפקודה \en{\texttt{\textbackslash en\{...\}}}.
+
+\begin{table}[htbp]
+\centering
+\caption{כללי טיפוגרפיה דו-כיוונית ובידוד תלת-לשוני באב-הטיפוס של \en{RTLShield AI}}
+\label{tab:proto-bidi-rules}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{רכיב לשוני} & \textbf{פקודת סימון ב-\en{LuaLaTeX}} & \textbf{מנגנון אימות ב-\en{RTLShield AI}} \\
+\midrule
+עברית (שפת בסיס \en{RTL}) & \en{\texttt{babel (hebrew, main)}} & בדיקת כיוון פסקה ופיסוק תוחם \\
+ערבית (עיצוב מחובר) & \en{\texttt{\textbackslash ar\{...\}}} / \en{\texttt{arabicsample}} & אימות חיבור אותיות במנוע \en{HarfBuzz} \\
+מונחים באנגלית (\en{LTR}) & \en{\texttt{\textbackslash en\{...\}}} & בידוד כיווני לפי תקן \en{UAX \#9} \\
+כתובות רשת (\en{URLs}) & \en{\texttt{\textbackslash en\{\textbackslash url\{...\}\}}} & מניעת גלישת שורות והיפוך לוכסנים \\
+תרשימי \en{TikZ} ונוסחאות & \en{\texttt{otherlanguage\{english\}}} & שמירת מערכת צירים וחצים משמאל-לימין \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+לצורך הערכה כמותית של איכות המסמך בין סבבי הבדיקה, אנו מגדירים במשוואה~\eqref{eq:proto-defect-density} את מדד צפיפות הפגמים המשוכללת (\en{Weighted Defect Density}), המסומן ב-\en{$D_w$}:
+
+\begin{equation}
+\label{eq:proto-defect-density}
+D_w = \frac{1}{P} \sum_{i=1}^{N} w(s_i), \quad w(s_i) \in \{1, 2, 5\}
+\end{equation}
+
+כאשר במשוואה~\eqref{eq:proto-defect-density} הפרמטר \en{$P$} מייצג את מספר העמודים במסמך המקומפל, \en{$N$} מייצג את סך הפגמים שאותרו על ידי הסוכן \en{Detector}, והפונקציה \en{$w(s_i)$} מעניקה משקל חומרה לכל פגם (\en{$1$} לפגם קל, \en{$2$} לפגם משמעותי, ו-\en{$5$} לפגם קריטי).
+
+\section{תרשים זרימה ב-\en{TikZ} וגרף בקרה מבוסס \en{Python}}
+\label{sec:proto-tikz-chart}
+
+איור~\ref{fig:proto-tikz} מציג תרשים זרימה וקטורי ב-\en{TikZ} המתאר את צינור העבודה הרב-סוכני בין הסוכנים \en{Researcher}, \en{Writer}, \en{Detector} ו-\en{Fixer}. התרשים באיור~\ref{fig:proto-tikz} עטוף בסביבת \en{\texttt{otherlanguage\{english\}}} כדי להבטיח שמערכת הקואורדינטות וכיווני החצים לא יתהפכו בתוך המסמך העברי.
+
+\begin{figure}[htbp]
+\centering
+\begin{otherlanguage}{english}
+\begin{tikzpicture}[
+    node distance=12mm,
+    agent/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=rtlnavy,
+        line width=0.9pt,
+        fill=rtltint,
+        text=rtlnavy,
+        font=\sffamily\bfseries\small,
+        minimum width=28mm,
+        minimum height=11mm,
+        align=center
+    },
+    arrow/.style={
+        -{Stealth[length=2.8mm,width=2mm]},
+        line width=0.9pt,
+        draw=rtlteal
+    }
+]
+    \node[agent] (res) {Researcher\\[-1pt]\scriptsize\normalfont\sffamily UAX \#9 \& Bib};
+    \node[agent, right=of res] (wri) {Writer\\[-1pt]\scriptsize\normalfont\sffamily LuaLaTeX RTL};
+    \node[agent, right=of wri] (det) {Detector\\[-1pt]\scriptsize\normalfont\sffamily QA Skills Audit};
+    \node[agent, right=of det] (fix) {Fixer\\[-1pt]\scriptsize\normalfont\sffamily Surgical Patch};
+
+    \draw[arrow] (res) -- (wri);
+    \draw[arrow] (wri) -- (det);
+    \draw[arrow] (det) -- (fix);
+    \draw[arrow] (fix.south) to[bend left=22] node[below, font=\sffamily\scriptsize, text=rtlslate] {Re-verify Clean Build} (det.south);
+\end{tikzpicture}
+\end{otherlanguage}
+\caption{תרשים אב-טיפוס ב-\en{TikZ} של לולאת אבטחת האיכות הרב-סוכנית ב-\en{RTLShield AI}}
+\label{fig:proto-tikz}
+\end{figure}
+
+בנוסף, איור~\ref{fig:proto-chart} מציג גרף בקרה המופק אוטומטית מתוך התסריט \en{\texttt{gen\_proto\_chart.py}} בתיקיית \en{\texttt{scripts}} ומשולב במסמך באמצעות הפקודה \en{\texttt{\textbackslash includegraphics}}. כפי שניתן לראות באיור~\ref{fig:proto-chart}, כלל הפגמים שאותרו בסבב הבדיקה הראשון יורדים לאפס לאחר תיקון ואימות חוזר.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/proto_chart.png}
+\caption{גרף בדיקת צינור הנתונים באב-הטיפוס (\en{Prototype Pipeline Test}) המופק באמצעות תסריט \en{Python}}
+\label{fig:proto-chart}
+\end{figure}

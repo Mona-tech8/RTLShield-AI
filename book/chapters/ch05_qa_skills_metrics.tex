@@ -1,0 +1,87 @@
+\chapter{מיומנויות הבטחת איכות ומדדי הערכה כמותיים}\label{ch:qa_skills_metrics}
+
+\section{מיומנויות הבטחת איכות ייעודיות}
+כדי להבטיח אחידות ובדיקה מקיפה של כל תוצר, הוגדרו בסביבת \en{Antigravity} חמש מיומנויות בדיקה (\en{QA Skills}) הפועלות באופן מובנה:
+\begin{itemize}
+    \item \en{bidi-typography-qa}: בדיקת עטיפת ביטויים לטיניים ב-\en{\textbackslash en\{\dots\}}, כיווניות סימני פיסוק, והפרדת מקטעי כיווניות מנוגדים.
+    \item \en{citation-verifier}: בדיקת מפתחות ציטוט מול קובץ הביבליוגרפיה, מניעת ציטוטים חסרים (\en{undefined citations}), והשלמת שדות חובה (\en{author, title, year, urldate}).
+    \item \en{latex-build-layout-qa}: ניתוח יומני \en{LuaLaTeX} לאיתור אזהרות חמורות, חריגות רוחב (\en{Overfull \textbackslash hbox}), ודפים בעלי עומס חריג.
+    \item \en{trilingual-terminology-qa}: ביקורת עקביות מונחים בין עברית, ערבית ואנגלית, דיוק תרגום טרמינולוגי ומניעת סתירות טרמינולוגיות בין פרקי הספר.
+    \item \en{visual-pdf-audit}: ביקורת ויזואלית על גבי תמונות הדפים שרונדרו מקובצי ה-\en{PDF}, תוך בחינת רציפות הכתב הערבי (\en{cursive joining}) והעימוד הכללי.
+\end{itemize}
+
+\section{מדדי איכות כמותיים (Mathematical Formalization)}
+להערכת טיב המסמך והתכנסות תהליך התיקון, פותחו שלושה מדדים כמותיים מוגדרים היטב:
+
+\subsection{צפיפות ליקויים משוקללת (Weighted Defect Density)}
+צפיפות הליקויים מחושבת על פי סך הליקויים המאותרים, כאשר כל ליקוי משוקלל בהתאם לחומרתו, ומנורמל לפי מספר עמודי המסמך $N$:
+\begin{equation}
+D_w = \frac{1}{N} \sum_{i=1}^{K} w(s_i)
+\end{equation}
+כאשר $K$ הוא מספר הליקויים הכולל, ומשקלי החומרה נקבעים לפי:
+\begin{equation}
+w(s_i) = 
+\begin{cases} 
+3.0, & s_i = \text{Critical} \quad \text{(\foreignlanguage{hebrew}{שבירת ערבית או ציטוט חסר})} \\
+1.5, & s_i = \text{Major} \quad \text{(\foreignlanguage{hebrew}{היפוך פיסוק או גלישת שורה קשה})} \\
+0.5, & s_i = \text{Minor} \quad \text{(\foreignlanguage{hebrew}{הערות אזהרה קלות ביומן})}
+\end{cases}
+\end{equation}
+
+\subsection{ציון איכות משולב (Composite Quality Score)}
+ציון האיכות הכולל $Q \in [0, 100]$ מבטא את רמת הדיוק והגימור של המסמך. לצד הנוסחה הליניארית, המערכת תומכת גם במודל דעיכה מעריכית (\en{Exponential Decay Model}):
+\begin{equation}
+Q = 100 \cdot \exp(-\lambda D_w)
+\end{equation}
+כאשר $\lambda > 0$ הוא פרמטר כיול (\en{calibration parameter}) הקובע את מידת הרגישות של המערכת לליקויים שיוריים. 
+
+\subsubsection{ניתוח רגישות לפרמטר הכיול ($\lambda$ Sensitivity Analysis)}
+פרמטר הכיול $\lambda$ מאפשר להתאים את רף הקבלה של המסמך בהתאם לרמת הקריטיות של הפרסום:
+\begin{itemize}
+    \item \textbf{כיול מתון ($\lambda = 0.05$):} מתאים לשלבי טיוטה מוקדמים (\en{Early Drafts}). גם עבור צפיפות ליקויים של $D_w = 2.0$, הציון עומד על $Q \approx 90.48$. המערכת מתמקדת בהתקדמות התוכן ואינה פוסלת את המסמך על ליקויים קלים.
+    \item \textbf{כיול מאוזן ומומלץ ($\lambda = 0.10$):} משמש כברירת המחדל בפרויקט \en{RTLShield AI}. עבור $D_w = 1.0$, הציון הוא $Q \approx 90.48$; עבור $D_w = 0.5$ (ליקוי קל בלבד במסמך), הציון הוא $Q \approx 95.12$. רף האישור לפרסום ($Q \ge 95$) מחייב סגירה כמעט מוחלטת של כל הליקויים המשמעותיים.
+    \item \textbf{כיול מחמיר ($\lambda = 0.20$):} מיועד למפרטים הנדסיים תעופתיים ורפואיים שבהם אפס סובלנות לשיבושי כיווניות. עבור $D_w = 1.0$, הציון צונח ל-$Q \approx 81.87$, ועבור $D_w = 2.0$ ל-$Q \approx 67.03$. במצב זה, אפילו ליקוי \en{Minor} יחיד מונע קבלת ציון מושלם.
+\end{itemize}
+
+\subsection{קצב התכנסות הרשת (Convergence Rate)}
+מדד ההתכנסות $\rho_t$ בין סבב איטרציה $t-1$ לסבב $t$ מוגדר כשיעור הירידה בצפיפות הליקויים המשוקללת:
+\begin{equation}
+\rho_t = \frac{D_w^{(t-1)} - D_w^{(t)}}{D_w^{(t-1)}} \times 100\%
+\end{equation}
+התכנסות מוצלחת מוגדרת כאשר מתקיים $\rho_t > 0$ עבור כל סבב, עד להגעה למצב שבו $D_w = 0$ (אפס ליקויים פתוחים).
+
+\section{דוגמה מספרית מעשית (Worked Numerical Example)}
+להמחשת אופן פעולת המדדים, נבחן את תהליך הבדיקה של אב-הטיפוס הראשוני ($N = 4$ עמודים):
+\begin{itemize}
+    \item \textbf{מצב התחלתי (סבב $t=0$, לפני תיקון):}
+    נמצאו 1 ליקוי \en{Critical} ($w = 3.0$), 3 ליקויי \en{Major} ($w = 1.5$ כל אחד), ו-3 ליקויי \en{Minor} ($w = 0.5$ כל אחד). סך כל המשקולות:
+    \begin{equation}
+    \sum w(s_i) = 3.0 + (3 \times 1.5) + (3 \times 0.5) = 3.0 + 4.5 + 1.5 = 9.0
+    \end{equation}
+    צפיפות הליקויים המשוקללת:
+    \begin{equation}
+    D_w^{(0)} = \frac{9.0}{4} = 2.25
+    \end{equation}
+    תחת מודל הדעיכה המעריכית עם כיול מאוזן $\lambda = 0.10$:
+    \begin{equation}
+    Q^{(0)} = 100 \cdot \exp(-0.10 \times 2.25) = 100 \cdot \exp(-0.225) \approx 79.85
+    \end{equation}
+    
+    \item \textbf{סבב תיקון ראשון (סבב $t=1$, לאחר החלת טלאי ראשוני):}
+    כל ליקויי ה-\en{Critical} וה-\en{Major} נפתרו בהצלחה; נותרו 2 ליקויי \en{Minor} בלבד ביומן:
+    \begin{equation}
+    \sum w(s_i) = 2 \times 0.5 = 1.0 \implies D_w^{(1)} = \frac{1.0}{4} = 0.25
+    \end{equation}
+    ציון האיכות עולה ל:
+    \begin{equation}
+    Q^{(1)} = 100 \cdot \exp(-0.10 \times 0.25) = 100 \cdot \exp(-0.025) \approx 97.53
+    \end{equation}
+    וקצב ההתכנסות בסבב זה:
+    \begin{equation}
+    \rho_1 = \frac{2.25 - 0.25}{2.25} \times 100\% = \frac{2.00}{2.25} \times 100\% \approx 88.89\%
+    \end{equation}
+    
+    \item \textbf{סבב תיקון סופי (סבב $t=2$):}
+    כל הליקויים נסגרו במלואם ($D_w^{(2)} = 0$). הציון הגיע ל-$Q^{(2)} = 100$, וקצב ההתכנסות הגיע לסגירה מלאה ($\rho_2 = 100\%$).
+\end{itemize}
+ניתוח זה מדגים כיצד המדדים הכמותיים משקפים במדויק את התקדמות הרשת משלב של מסמך פגום למסמך ברמת גימור מושלמת.

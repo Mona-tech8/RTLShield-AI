@@ -1,0 +1,68 @@
+% TikZ block diagram for RTLShield AI Architecture in LTR context
+\begin{otherlanguage}{english}
+\begin{tikzpicture}[
+  node distance=1.2cm and 1.4cm,
+  font=\sffamily\small,
+  >=Latex,
+  box/.style={
+    draw=rtlnavy,
+    line width=0.8pt,
+    fill=rtltint,
+    rounded corners=2mm,
+    align=center,
+    inner sep=6pt,
+    minimum width=2.4cm,
+    minimum height=1.1cm
+  },
+  agent/.style={
+    box,
+    draw=rtlnavy,
+    fill=white,
+    line width=1.1pt
+  },
+  tool/.style={
+    box,
+    draw=rtlteal,
+    fill=rtltint,
+    line width=0.8pt
+  },
+  hub/.style={
+    box,
+    draw=rtlslate,
+    fill=rtltint!60!white,
+    line width=1.2pt,
+    dashed
+  },
+  line/.style={
+    draw=rtlslate,
+    thick,
+    ->
+  }
+]
+
+% Nodes
+\node[agent] (master) {\textbf{Master / Coordinator}\\\footnotesize Turn Orchestration};
+\node[hub, below=of master] (hub) {\textbf{agymesh Local Hub}\\\footnotesize State, Queue \& Claim Board};
+
+\node[agent, left=of hub] (researcher) {\textbf{Researcher Agent}\\\footnotesize BibLaTeX Verification};
+\node[agent, right=of hub] (writer) {\textbf{Writer Agent}\\\footnotesize LuaLaTeX Modular Prose};
+
+\node[agent, below left=1.2cm and 0.4cm of hub] (detector) {\textbf{Detector Agent}\\\footnotesize Log \& PDF Inspection};
+\node[agent, below right=1.2cm and 0.4cm of hub] (fixer) {\textbf{Fixer Agent}\\\footnotesize Targeted Code Patches};
+
+\node[tool, below=1.2cm of detector] (qaskills) {\textbf{Automated QA Skills}\\\footnotesize BiDi, Layout, Citations};
+\node[tool, below=1.2cm of fixer] (engine) {\textbf{LuaLaTeX \& Biber}\\\footnotesize HarfBuzz Text Rendering};
+
+% Connections
+\draw[line, <->] (master) -- (hub);
+\draw[line, <->] (researcher) -- (hub);
+\draw[line, <->] (writer) -- (hub);
+\draw[line, <->] (detector) -- (hub);
+\draw[line, <->] (fixer) -- (hub);
+
+\draw[line] (detector) -- (qaskills);
+\draw[line] (fixer) -- (engine);
+\draw[line, dashed] (engine) |- (detector) node[near start, below] {\footnotesize Feedback Loop};
+
+\end{tikzpicture}
+\end{otherlanguage}

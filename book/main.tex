@@ -1,0 +1,34 @@
+\documentclass{rtlshield}
+
+% Bibliography setup with biblatex / biber
+\RequirePackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{bibliography/references.bib}
+\setlength{\bibitemsep}{0.6em}
+\AtBeginBibliography{\raggedright}
+\renewbibmacro*{begentry}{\begin{otherlanguage}{english}}
+\renewbibmacro*{finentry}{\end{otherlanguage}\finentry}
+
+\begin{document}
+
+\frontmatter
+\hypersetup{pageanchor=false}
+\input{frontmatter/titlepage}
+\hypersetup{pageanchor=true}
+\input{frontmatter/abstract}
+
+\tableofcontents
+\clearpage
+
+\mainmatter
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_bidi_typography}
+\input{chapters/ch03_lualatex_architecture}
+\input{chapters/ch04_multi_agent_architecture}
+\input{chapters/ch05_qa_skills_metrics}
+\input{chapters/ch06_empirical_evaluation}
+\input{chapters/ch07_conclusions}
+
+\backmatter
+\printbibliography[heading=bibintoc,title={מקורות וביבליוגרפיה}]
+
+\end{document}

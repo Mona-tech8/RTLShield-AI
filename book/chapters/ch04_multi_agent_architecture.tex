@@ -1,0 +1,88 @@
+\chapter{ארכיטקטורת רשת סוכנים מרובה (Multi-Agent Mesh)}\label{ch:multi_agent_architecture}
+
+\section{המעבר מפתרון בודד לרשת מבוזרת}
+ניסיונות מוקדמים להשתמש במודלי שפה גדולים (\en{LLMs}) לכתיבת מסמכי \LaTeX{} מורכבים הדגימו כי מודל בודד נוטה להישבר תחת עומס קוגניטיבי מרובה יעדים. כאשר מודל יחיד נדרש לכתוב תוכן אקדמי מעמיק, להקפיד על תחביר \LaTeX{} קפדני, לאמת מראי מקום ביבליוגרפיים, ולנתח יומני שגיאות קומפילציה, התוצאה היא תדירות גבוהה של הזיות (\en{hallucinations}), מראי מקום מומצאים, ושגיאות תחביר החוזרות על עצמן.
+
+בהשראת תפיסות תכנות מרובות-סוכנים מתקדמות כגון \en{MetaGPT} \cite{hong2024metagpt} ו-\en{AutoGen} \cite{wu2023autogen}, פרויקט \en{RTLShield AI} פיתח ארכיטקטורת רשת מקומית (\en{Agentic Mesh}) המבוססת על חלוקת עבודה קפדנית, התמחות מקצועית ותקשורת מבוקרת.
+
+\section{טופולוגיית התקשורת ופרוטוקול agymesh}
+רשת הסוכנים פועלת על גבי רכזת מקומית (\en{Local Hub}) המנוהלת באמצעות כלי \en{agymesh}. בניגוד למערכות מבוזרות המסתמכות על שרתי ענן או שיחות רשת פתוחות ובלתי מבוקרות, \en{agymesh} פועלת ישירות במערכת הקבצים המקומית ומספקת ערבויות ביצוע חזקות:
+\begin{itemize}
+    \item \textbf{ערוץ מבוסס תור ואסימונים:} תקשורת בין סוכנים מתבצעת באמצעות הודעות בעלות מזהה חד-חד-ערכי (\en{Message ID}). כל הודעה מחייבת מענה מדויק יחיד (\en{Strict Single Reply}).
+    \item \textbf{לוח משימות שיתופי (\en{Shared Claim Board}):} משימות מוצגות על גבי לוח תור. סוכן התופס משימה (\en{todo-claim}) מונע מסוכנים אחרים לקחת אותה בו-זמנית, ובכך נמנעות כפילויות עבודה והתנגשויות קבצים.
+    \item \textbf{ניתוק מוחלט מהרשת החיצונית (\en{Sandboxed Security}):} תהליך ייצור הספר והרצת הפקודות מבודדים לחלוטין מסביבת האינטרנט, למעט ערוצי אימות מבוקרים של מראי מקום.
+\end{itemize}
+
+\subsection{מחזור חיי פקודות הפרוטוקול (agymesh Command Lifecycle)}
+פרוטוקול התקשורת מגדיר פקודות מובנות המבטיחות סנכרון מלא:
+\begin{enumerate}
+    \item \textbf{פקודת ההצטרפות (\en{join}):} בעת אתחול סוכן, מופעלת הפקודה \en{agymesh join --name <role>}. הפקודה רושמת את הסוכן ברכזת, מקצה לו קובץ מצב ייעודי (\en{state.json}), ומודיעה לשאר חברי הרשת על זמינותו.
+    \item \textbf{בדיקת דופק וסנכרון (\en{ping / pong}):} המתאם שולח פקודת \en{ping --name master --to <role>}. הסוכן מגיב ב-\en{reply --name <role> --id <id> --text "PONG <role>"}, ובכך מאמת את מוכנות הסוכן לקבלת משימות.
+    \item \textbf{הקצאת משימה ישירה (\en{send / reply}):} המתאם שולח משימה ייעודית באמצעות \en{send --to <role> --text "..."}. הסוכן מבצע את המשימה ומשיב עם תוצר מלא באמצעות \en{reply --id <id> --file <answer.md>}.
+    \item \textbf{חלוקת משימות מבוזרת (\en{dispatch}):} המתאם יכול לפרק מטלה מורכבת לרשימת משימות עצמאיות ולטעון אותן ללוח המרכזי באמצעות \en{dispatch}.
+    \item \textbf{תפיסת משימה אוטונומית (\en{todo-claim / todo-done}):} כאשר מוכרז סבב "עבודה על הלוח", סוכנים מריצים בלולאה \en{todo-claim}. הרכזת מעניקה לסוכן משימה אחת באופן אטומי. בסיום הביצוע, הסוכן מדווח \en{\texttt{todo-done --id <task\_id> --note "..."}}.
+\end{enumerate}
+
+מחזור חיים מובנה זה מונע מצבי מרוץ (\en{race conditions}) ומבטיח שקיפות מלאה בכל סבב הפקה.
+
+\section{דיאגרמת זרימת המידע ברשת}
+באיור~\ref{fig:tikz_architecture} מוצגת דיאגרמת הבלוקים של זרימת המידע במערכת. הדיאגרמה מדגישה את מעגל הבקרה והמשוב החוזר (\en{Feedback Loop}) בין המהדר לסוכני האיתור והתיקון.
+
+\begin{figure}[htbp]
+\centering
+\begin{tcolorbox}[colback=white,colframe=rtlslate,arc=2mm,boxrule=0.5pt,center]
+\centering
+\input{figures/tikz_architecture}
+\end{tcolorbox}
+\caption{ארכיטקטורת זרימת המידע ורשת הסוכנים במערכת \en{RTLShield AI}}\label{fig:tikz_architecture}
+\end{figure}
+
+\section{מטריצת תחומי אחריות (Agent Responsibility Matrix)}
+בטבלה~\ref{tab:agent_matrix} מוגדרים תחומי האחריות, הכלים והתוצרים של כל סוכן ברשת.
+
+\begin{table}[htbp]
+\centering
+\caption{מטריצת אחריות סוכני הרשת (\en{Agent Responsibility Matrix})}\label{tab:agent_matrix}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{l X X X}
+\toprule
+\textbf{סוכן} & \textbf{תפקיד עיקרי} & \textbf{כלים ומיומנויות} & \textbf{תוצרים מרכזיים} \\
+\midrule
+\en{Master} & ניהול סבבים ותיאום & \en{agymesh wait, ping} & פרוטוקול סבבים \\
+\en{Researcher} & אימות מקורות וציטוטים & \en{citation-verifier} & \en{references.bib} \\
+\en{Writer} & כתיבת תוכן ועימוד & \en{rtlshield.cls, TikZ} & קובצי \en{.tex} של הספר \\
+\en{Detector} & בקרת איכות ואיתור & \en{visual-pdf-audit, QA} & \en{\texttt{qa\_findings.csv}} \\
+\en{Fixer} & תיקון שגיאות וטלאים & \en{lualatex, biber} & עדכוני קוד ואימות \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{פרוטוקול טיפול בכשלים (Failure Handling Protocols)}
+במערכת מרובת-סוכנים אוטונומית, כשלים עשויים להתרחש במספר רמות:
+\begin{enumerate}
+    \item \textbf{כשל קומפילציה פטאלי (\en{Fatal LaTeX Error}):} כאשר שגיאת תחביר עוצרת את המהדר, סוכן ה-\en{Detector} אינו פונה לעיבוד תמונות, אלא מחלץ מיידית את בלוק השגיאה מקובץ ה-\en{.log} ומעבירו כהודעת משימה לסוכן ה-\en{Fixer}.
+    \item \textbf{זיהוי מבוי סתום (\en{Deadlock Detection}):} רכזת ה-\en{agymesh} כוללת קוצב זמן קצוב (\en{240s timeout}). אם סוכן אינו מגיב, הרכזת מפעילה נוהל התעוררות ובודקת את מצב התור.
+    \item \textbf{כשל בקרת גרסאות והתנגשות עריכה:} כל סוכן עורך קבצים ייעודיים לתחומו (הכותב ב-\en{book/}, החוקר ב-\en{bibliography/}), כך שנמנעות התנגשויות עריכה בו-זמניות.
+\end{enumerate}
+
+\section{כלכלת אסימונים ויעילות חישובית (Token Economics)}
+אחד היתרונות המרכזיים של חלוקת התפקידים המודולרית הוא תיחום הקשר מדויק וחסכון תיאורטי בצריכת אסימונים (\en{Theoretical Context-Scoping Efficiency}). במקום לשלוח את כל יומני הקימפול הענקיים ואת כל תוכן הפרקים אל כל סוכן, המערכת מעבירה רק נתונים ממוקדים ומזוקקים בהתאם לתפקיד הסוכן:
+\begin{itemize}
+    \item סוכן ה-\en{Researcher} מקבל רק בקשות אימות מפתחות ומחזיר רשומות \en{BibTeX} נקיות.
+    \item סוכן ה-\en{Detector} מייצר טבלת ממצאים תמציתית (\en{\texttt{qa\_findings.csv}}) במקום דוחות מלל עמוסים.
+    \item סוכן ה-\en{Fixer} מקבל רק את שורת השגיאה המדויקת והקובץ הפגום ומייצר טלאי מקומי (\en{Diff}).
+\end{itemize}
+ארכיטקטורת תיחום-הקשר זו (\en{Context Scoping}) מונעת הצפת הקשר (\en{Context Saturation}), ממקדת את מרחב התיקון, וממקסמת את היעילות החישובית לעומת ריצה מונוגרפית חסרת בידוד של מודל יחיד.
+
+
+\section{הקופסה השחורה של הסוכנים: ציר זמן תקשורתי אותנטי (Agent Black Box)}
+באיור~\ref{fig:agent_black_box} מוצגת המחשה ויזואלית של נתיב התקשורת האמיתי בין סוכני הרשת, כפי שנלכד בזמן אמת ביומן \en{\detokenize{qa_evidence/agymesh_logs/journal.jsonl}}. התרשים ממחיש את המעבר מפקודת הניהול של \en{Master}, דרך אימות המקורות של \en{Researcher}, גילוי הליקויים על ידי \en{Detector}, ועד להזרקת הטלאים המינימליים על ידי \en{Fixer}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tcolorbox}[colback=white,colframe=rtlslate,arc=2mm,boxrule=0.6pt,center]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/generated/agent_black_box_timeline.pdf}
+\end{tcolorbox}
+\caption{הקופסה השחורה של סוכני \en{RTLShield AI}: ציר זמן תקשורתי אותנטי מתוך \en{\detokenize{journal.jsonl}} המציג מזהי אירועים, זמנים מדויקים ומסלולי שיח}\label{fig:agent_black_box}
+\end{figure}

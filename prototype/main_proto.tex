@@ -1,0 +1,25 @@
+\documentclass{../book/rtlshield}
+
+\usepackage[backend=biber,style=numeric,sorting=none,language=english]{biblatex}
+\addbibresource{proto_refs.bib}
+
+\title{\mbox{אב-טיפוס ראשוני:} \en{\mbox{RTLShield AI}}}
+\author{צוות \en{\mbox{zai-mona}}}
+\date{\en{2026-11-22}}
+
+\begin{document}
+
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\mainmatter
+\input{ch_proto_sample}
+
+\begin{otherlanguage}{english}
+\printbibliography[title={\foreignlanguage{hebrew}{ביבליוגרפיה}}]
+\end{otherlanguage}
+
+\end{document}

@@ -1,0 +1,102 @@
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+
+{\Large\bfseries\color{rtlnavy} אוניברסיטת בר-אילן \par}
+\vspace{0.3cm}
+{\large המחלקה לניהול \par}
+\vspace{0.2cm}
+{\normalsize קורס: בינה מלאכותית יוצרת \par}
+\vspace{0.2cm}
+{\normalsize מנחה: ד"ר יורם סגל \par}
+
+\vspace{1.0cm}
+
+% Creative Geometric TikZ Cover Motif: "From Chaos to Clarity"
+\begin{otherlanguage}{english}
+\begin{tikzpicture}[scale=0.88, transform shape]
+  % Define colors
+  \definecolor{motifamber}{HTML}{D97706}
+  \definecolor{motifred}{HTML}{DC2626}
+  \definecolor{motifnavy}{HTML}{1B365D}
+  \definecolor{motifteal}{HTML}{0D9488}
+  \definecolor{motifslate}{HTML}{4A5568}
+
+  % Chaos zone (left)
+  \draw[motifred!40, thick, dashed] (-5.5, -1.8) -- (-4.2, 1.6);
+  \draw[motifamber!50, thick, dotted] (-4.8, 1.2) -- (-2.8, -1.4);
+  \draw[motifred!60, -{Latex[length=2.5mm]}] (-5.2, -0.6) -- (-3.4, 1.1);
+  \draw[motifamber!70, -{Latex[length=2.5mm]}] (-4.0, 0.8) -- (-4.9, -1.2);
+  \draw[motifred!50, -{Latex[length=2mm]}] (-3.6, -1.5) -- (-2.2, 0.2);
+
+  \fill[motifred!80] (-5.2, -0.6) circle (3pt) node[below left, font=\scriptsize\sffamily\color{motifred}] {Chaos};
+  \fill[motifamber!80] (-4.0, 0.8) circle (3pt);
+  \fill[motifred!70] (-4.8, 1.2) circle (2.5pt);
+  \fill[motifamber!90] (-3.4, 1.1) circle (2.5pt);
+  \fill[motifred!60] (-4.9, -1.2) circle (3pt);
+  \fill[motifamber!70] (-3.6, -1.5) circle (2.5pt);
+
+  % Transition Zone: Interlocking Directional Shield Vectors
+  \draw[motifslate!40, line width=1.2pt] (-2.0, 0) -- (-0.8, 0);
+  \draw[motifteal!60, line width=1.5pt, ->] (-0.8, 0) -- (0.8, 0);
+
+  % Shield Contour
+  \draw[motifnavy, line width=1.8pt, fill=rtltint!50] 
+    (0, 2.2) -- (2.2, 1.4) -- (1.8, -1.2) -- (0, -2.4) -- (-1.8, -1.2) -- (-2.2, 1.4) -- cycle;
+
+  % Clarity zone (right inside & exiting shield)
+  \draw[motifteal, line width=1.4pt, -{Latex[length=3mm]}] (0, -1.6) -- (0, 1.6);
+  \draw[motifteal!80, line width=1.2pt, -{Latex[length=2.5mm]}] (-1.0, -0.6) -- (-1.0, 1.0);
+  \draw[motifteal!80, line width=1.2pt, -{Latex[length=2.5mm]}] (1.0, -0.6) -- (1.0, 1.0);
+
+  % Ordered Clarity Nodes
+  \fill[motifteal] (-1.0, -0.6) circle (3.2pt);
+  \fill[motifteal] (-1.0, 1.0) circle (3.2pt);
+  \fill[motifnavy] (0, -1.6) circle (3.8pt);
+  \fill[motifnavy] (0, 0) circle (4pt);
+  \fill[motifnavy] (0, 1.6) circle (3.8pt);
+  \fill[motifteal] (1.0, -0.6) circle (3.2pt);
+  \fill[motifteal] (1.0, 1.0) circle (3.2pt);
+
+  % Clarity vector rays pointing right
+  \draw[motifnavy!80, line width=1.4pt, -{Latex[length=3mm]}] (2.4, 0.9) -- (4.8, 0.9);
+  \draw[motifteal, line width=1.4pt, -{Latex[length=3mm]}] (2.4, 0.0) -- (5.2, 0.0);
+  \draw[motifnavy!80, line width=1.4pt, -{Latex[length=3mm]}] (2.4, -0.9) -- (4.8, -0.9);
+
+  \fill[motifteal] (5.2, 0.0) circle (3.5pt) node[right, font=\scriptsize\sffamily\color{motifteal}\bfseries] {Clarity};
+  \fill[motifnavy] (4.8, 0.9) circle (3pt);
+  \fill[motifnavy] (4.8, -0.9) circle (3pt);
+\end{tikzpicture}
+\end{otherlanguage}
+
+\vspace{0.8cm}
+
+\begin{tcolorbox}[colback=rtltint,colframe=rtlnavy,arc=3mm,boxrule=1.2pt,center,width=0.94\textwidth]
+\centering
+\vspace{0.2cm}
+{\Huge\bfseries\color{rtlnavy} \en{RTLShield AI} \par}
+\vspace{0.3cm}
+{\Large\bfseries\color{rtlteal} \en{From Chaos to Clarity} \par}
+\vspace{0.3cm}
+{\Large\bfseries הנדסת מסמכים תלת-לשונית ואוטומציית איכות ב-\en{LuaLaTeX} \par}
+\vspace{0.3cm}
+{\normalsize ארכיטקטורת רשת סוכנים אוטונומית לאיתור ותיקון פגמי כיווניות וטיפוגרפיה מורכבת \par}
+\vspace{0.2cm}
+\end{tcolorbox}
+
+\vspace{1.2cm}
+
+{\large\bfseries מגישים: צוות \en{zai-mona} \par}
+\vspace{0.3cm}
+{\normalsize מטלה מס' 02 (\en{Assignment 02}) \par}
+\vspace{0.2cm}
+{\normalsize תאריך הגשה: נובמבר 2026 \par}
+
+\vfill
+
+{\small\color{rtlslate}
+פותח כחלק מפרויקט המחקר בייצור ספרים ומסמכים אקדמיים מדויקים בשפות \en{RTL/LTR} \\
+\enurl{https://github.com/Mona-tech8/RTLShield-AI}
+}
+
+\end{titlepage}

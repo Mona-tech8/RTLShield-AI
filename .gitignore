@@ -1,0 +1,51 @@
+# LaTeX Auxiliary and Temporary Build Files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!qa_evidence/build_verified.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# TeX Directory Caches & Dumps
+.texpad/
+_minted-*/
+auto/
+
+# Python Virtual Environments & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS and Editor Metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local agymesh runtime state (sockets, pids, transient runtime dumps)
+# NOTE: Authentic evidence logs in qa_evidence/agymesh_logs/ (journal.jsonl, results/) ARE preserved.
+agymesh/**/.agy/
+agymesh/**/agy.log
+agymesh/**/agy.pid
+agymesh/**/__pycache__/
+
+# Scratch & Temporary Analysis Files
+scratch/
+tmp/
+*.tmp
