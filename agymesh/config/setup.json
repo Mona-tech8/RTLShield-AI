@@ -1,7 +1,7 @@
 {
   "version": "1.00",
   "team_file": "team.json",
-  "command_prefix": "C:\\Users\\ASUS\\agy-multi-agent-mesh\\.venv\\Scripts\\agymesh.exe --config-dir C:\\Users\\ASUS\\RTLShield-AI\\agymesh\\config",
+  "command_prefix": "agymesh --config-dir config",
   "hub": {
     "host": "127.0.0.1",
     "port": 9878,

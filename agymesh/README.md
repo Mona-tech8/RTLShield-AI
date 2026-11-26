@@ -1,48 +1,71 @@
 # RTLShield AI — `agymesh` Five-Agent Team Setup
 
-This folder holds the project-local `agymesh` configuration for **RTLShield AI** (Group `zai-mona`), powered by Dr. Yoram Segal's `agymesh` 1.11 installation at `C:\Users\ASUS\agy-multi-agent-mesh` without modifying any of the professor's original files.
+This folder holds the project-local `agymesh` configuration for **RTLShield AI** (Group `zai-mona`), designed for use with Dr. Yoram Segal's `agymesh` multi-agent mesh without modifying any of the professor's original repository files.
 
-## Files
+---
 
-- [team.json](./team.json) — Single source of truth for our five-agent team (`master` + `researcher`, `writer`, `detector`, `fixer`).
-- [config/setup.json](./config/setup.json) — Project-local hub settings (dedicated localhost port `9878`, journal at `../qa_evidence/agymesh_logs/journal.jsonl`, merged results at `../qa_evidence/agymesh_logs/results`, and `command_prefix` binding all spawned agents to this project's config).
-- [config/rate_limits.json](./config/rate_limits.json) — Hub per-sender rate-limiting rules (`version: "1.00"`).
+## 1. Directory Structure & Files
 
-> **Note on `AGY.md` files:** In `agymesh`, per-agent `AGY.md` files (`agymesh/master/AGY.md`, `agymesh/researcher/AGY.md`, `agymesh/writer/AGY.md`, `agymesh/detector/AGY.md`, `agymesh/fixer/AGY.md`) are automatically generated from `team.json` whenever you run `agymesh init` or `agymesh up`. Always edit `team.json`, never hand-edit generated `AGY.md` files.
+- [team.json](./team.json) — Single source of truth for the five-agent team (`master` orchestrator + `researcher`, `writer`, `detector`, `fixer` workers).
+- [config/setup.json](./config/setup.json) — Hub configuration: dedicated localhost port `9878`, journal at `../qa_evidence/agymesh_logs/journal.jsonl`, results at `../qa_evidence/agymesh_logs/results`, and portable command prefix.
+- [config/rate_limits.json](./config/rate_limits.json) — Hub per-sender rate-limiting rules.
+- Per-agent subfolders (`master/`, `researcher/`, `writer/`, `detector/`, `fixer/`) containing agent instructions (`AGY.md`) and response deliverables (`answer.md`).
 
-## Commands (Run From Your Own PowerShell Window)
+---
 
-> **Important:** Per `agymesh` documentation, run `up` / `launch` from a normal PowerShell window (not from inside an `agy` tool shell, which closes child processes when a command exits).
+## 2. Locating & Invoking `agymesh` on Windows
 
-### 1. Start the Hub + Generate `AGY.md` + Launch All 5 Agent Windows
+`agymesh` is typically installed inside a dedicated Python virtual environment rather than added to the global Windows system `PATH`.
+
+To run `agymesh` commands, either:
+1. **Specify the path to your virtual environment's executable:**
+   ```powershell
+   & "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config <command>
+   ```
+2. **Or temporarily activate the virtual environment in your PowerShell session:**
+   ```powershell
+   & "<path-to-agymesh-repo>\.venv\Scripts\Activate.ps1"
+   agymesh --config-dir agymesh\config <command>
+   ```
+3. **Or add the script folder to your session `$env:PATH`:**
+   ```powershell
+   $env:PATH = "<path-to-agymesh-repo>\.venv\Scripts;" + $env:PATH
+   agymesh --config-dir agymesh\config <command>
+   ```
+
+*(Replace `<path-to-agymesh-repo>` with the local directory where `agy-multi-agent-mesh` was cloned on your system).*
+
+---
+
+## 3. Verified Management Commands
+
+Run these commands from the `RTLShield-AI/` root or `agymesh/` folder using your chosen invocation method from Section 2:
+
+### Check Mesh Status & Active Worker Sessions
 ```powershell
-C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config up --with-master
+& "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config status
+```
+*Expected output: Hub running on port 9878 with `detector`, `fixer`, `researcher`, and `writer` in `listening` state.*
+
+### Health Ping (Executed by `master`)
+```powershell
+& "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config ping-all --name master
 ```
 
-### 2. Optional: Generate `AGY.md` Files Only (Without Starting Hub or Windows)
+### Start the Hub & Launch All Agent Windows
+> **Note:** Run `up` from an external PowerShell terminal window, not from inside an automated IDE agent shell:
 ```powershell
-C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config init
+& "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config up --with-master
 ```
 
-### 3. Check Mesh Status & Verify All 4 Workers Joined
+### Stop the Mesh Hub
 ```powershell
-C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config status
+& "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config down
 ```
 
-### 4. First Health Check (Type Inside the `master` `agy` Window)
-- `"check the mesh"` → runs `ping-all --name master` (verifies `researcher`, `writer`, `detector`, `fixer` all answer `PONG` with their live `agy` PIDs).
-- `"run the full mesh-check"` → runs `mesh-check --name master` (verifies full peer-to-peer connectivity matrix).
+---
 
-### 5. Stop the Mesh
-Close the five `agy` windows, then stop the hub:
-```powershell
-C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config down
-```
+## 4. Safety & Permissions Architecture
 
-## Safety & Project Access Notes
-
-- **No auto-bypass permissions:** `--dangerously-skip-permissions` is intentionally omitted from `config/setup.json` (`agy_args: ["--effort", "low"]`), so each agent window prompts for approval on sensitive actions.
-- **Accessing `RTLShield-AI` files & `.agents/skills/`:** Each agent starts in `agymesh/<agent>/`. Antigravity discovers `.agents/skills/` by walking upward from the working directory to the repository root containing `.git`. Make sure `git init` is run at `C:\Users\ASUS\RTLShield-AI` (so `.git` exists at the project root) and `.agents/skills/` is created before starting QA work. Note also that `agymesh`'s built-in `worker.md` template includes a generic "Do NOT explore the disk" guardrail; our `team.json` instructs workers to read only explicitly named `RTLShield-AI` target files (`../..`), and when needed you can also pass excerpts directly in `master`'s dispatch prompt or approve access interactively.
-
-## Portability Note for Student B
-If the second student clones `agy-multi-agent-mesh` or `RTLShield-AI` into a different folder path (e.g., `C:\Users\<OtherUser>\...`), update `"command_prefix"` in `agymesh/config/setup.json` (or pass `--config-dir`) to match their local path, then re-run `init` / `up`.
+- **No Auto-Bypass Permissions:** The `--dangerously-skip-permissions` flag is strictly omitted from [config/setup.json](./config/setup.json) (`agy_args: ["--effort", "low"]`), ensuring that tool approvals and sandbox boundaries remain enforced.
+- **Scaffolded Scoping:** Workers are restricted by their role charters to access only explicit project target directories (`book/`, `prototype/`, `qa_evidence/`), preventing unbounded disk exploration.
