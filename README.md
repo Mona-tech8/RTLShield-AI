@@ -26,6 +26,14 @@ Our project introduces **"The Book That Audits Itself"**, featuring:
 - **Empirical Multi-Agent Mesh:** Five specialized AGY mesh agents working over peer-to-peer JSON-RPC.
 - **Reproducible Self-Audit Panel:** Live verification matrix confirming 0 fatal errors, 0 missing glyphs, and exact page budget compliance.
 
+### Team Collaboration & Shared-Device Workflow
+
+We collaborated on the RTLShield AI project through Zoom meetings and shared working sessions, using a single laptop and GitHub account to manage and publish the project.
+
+As a result, the Git commit history reflects our shared development environment rather than separate GitHub contributions from each student.
+
+Both team members are responsible for understanding the complete project and will be prepared to explain its implementation, technical decisions, and results during the course examination.
+
 ---
 
 ## 2. Rendered Visual Previews (From the 27-Page Book)
