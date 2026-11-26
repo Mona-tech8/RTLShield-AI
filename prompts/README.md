@@ -49,3 +49,8 @@ The original prompt entries within [`rtlshield_original_prompts_verbatim.txt`](.
 ## 4. Provenance & Autonomous Execution Log Trail
 
 While this directory records the authentic human steering inputs, all autonomous multi-agent transactions (JSON-RPC dispatches, responses, agenda tracking, and tool execution logs) remain preserved and verifiable in [`qa_evidence/agymesh_logs/journal.jsonl`](../qa_evidence/agymesh_logs/journal.jsonl).
+
+### Disclosure of Early Interactive Sessions
+In accordance with Dr. Yoram Segal's Assignment 02 integrity guidelines:
+1. **Interactive Bootstrap Sessions (Phase 1):** Early exploratory environment setup commands (e.g. initial virtual environment path trials, `team.json` syntax tests, and CLI dry-runs) were conducted interactively in terminal sessions prior to daemonized journal recording and are summarized above rather than retrospectively simulated.
+2. **Steering Prompts:** All substantive human-in-the-loop steering requests are preserved in [`rtlshield_original_prompts_verbatim.txt`](./rtlshield_original_prompts_verbatim.txt) and indexed in Section 3 above. Zero synthetic prompts or unrecorded student identities have been backfilled.

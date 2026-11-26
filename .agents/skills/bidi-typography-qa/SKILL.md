@@ -64,5 +64,5 @@ Use `category` values: `bidi_isolation`, `arabic_shaping`, `punctuation_mirrorin
 
 
 ### 4. Direct Script Pollution Scanner (DEF-INC-001 Extension)
-- Run an automated codepoint scan on all r{...} runs and egin{arabicsample} blocks.
+- Run an automated codepoint scan on all \ar{...} runs and \begin{arabicsample} blocks.
 - Ensure that no characters in the Hebrew Unicode block (U+0590–U+05FF) or unisolated Latin block appear inside Arabic environments (e.g., verifying that conjunctions like 'or' use Arabic أو rather than Hebrew או). Any cross-script leakage inside an Arabic shaping block triggers a **Major** violation.

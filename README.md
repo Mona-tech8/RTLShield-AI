@@ -1,6 +1,6 @@
 # RTLShield AI: Robust Bidirectional Typography & Autonomous Multi-Agent QA for LuaLaTeX
 
-[![Bar-Ilan University](https://img.shields.io/badge/Bar--Ilan%20University-CS%20Dept-1B365D.svg)](https://www.biu.ac.il/)
+[![Bar-Ilan University](https://img.shields.io/badge/Bar--Ilan%20University-Dept.%20of%20Management-1B365D.svg)](https://www.biu.ac.il/)
 [![Course](https://img.shields.io/badge/Course-Generative%20AI-0D9488.svg)](https://github.com/DrYoramSegal/agy-multi-agent-mesh)
 [![Engine](https://img.shields.io/badge/Engine-LuaLaTeX%20%2B%20HarfBuzz-blue.svg)](https://luatex.org/)
 [![Mesh](https://img.shields.io/badge/agymesh-5%20Agents%20Active-D97706.svg)](./agymesh/)
@@ -62,7 +62,7 @@ We maintain a strict separation between:
 - **Symptom:** Arabic sentence rendered as detached, isolated letterforms without cursive joining.
 - **Root Cause:** Standard LuaLaTeX completed with `Exit Code 0` alongside non-fatal font warnings (`Missing character in font...`) because glyph codepoints were valid Unicode. However, the default Hebrew font (`David`) lacks Arabic GSUB tables, causing HarfBuzz to fallback without cursive shaping.
 - **Surgical Patch:** Wrapped the run in `\ar{...}` pointing to `Arial` under `Script=Arabic`.
-- **Skill Evolution:** Upgraded `.agents/skills/bidi-typography-qa` with automated regex scanners for unisolated Arabic Unicode ranges (`U+0600..U+06FF`).
+- **Skill Evolution:** Upgraded `.agents/skills/bidi-typography-qa` with codified rules and verification guidelines for unisolated Arabic Unicode ranges (`U+0600..U+06FF`) and cross-script leakage checks.
 
 ### What Our AI Missed: The Silent Cross-Script Leakage
 A subtle Hebrew conjunction "או" (`U+05D0 + U+05D5`) was accidentally inserted into an Arabic paragraph. Because LuaLaTeX used fallback shaping without crashing, automated tools initially overlooked it. Human-in-the-loop review identified the foreign letterforms, leading to a surgical fix (`أو`, `U+0623 + U+0648`) and an upgraded script pollution detector in `.agents/skills/bidi-typography-qa`.
@@ -81,8 +81,8 @@ To uphold academic integrity and empirical transparency:
 ## 6. How to Build the Book
 
 ```powershell
-# Navigate to the book directory
-Set-Location C:\Users\ASUS\RTLShield-AI\book
+# Navigate to the book directory from the project root
+Set-Location book
 
 # Compile using LuaLaTeX and Biber
 lualatex --interaction=nonstopmode main.tex

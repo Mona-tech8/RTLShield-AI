@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 import pymupdf
 
 def main():
-    root = Path(r"C:\Users\ASUS\RTLShield-AI")
+    root = Path(__file__).resolve().parent.parent
     out_dir = root / "book" / "figures" / "generated"
     out_dir.mkdir(parents=True, exist_ok=True)
     

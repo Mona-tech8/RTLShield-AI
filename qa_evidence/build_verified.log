@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.23)  26 NOV 2026 20:23
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.23)  26 NOV 2026 20:58
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -2127,6 +2127,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 72--72
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 72--72
+[]|\TU/TimesNewRoman(0)/m/n/10.95 157 au-then-tic agymesh
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--72
+\TU/TimesNewRoman(0)/m/n/10.95 event records (149 dis-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--72
+\TU/TimesNewRoman(0)/m/n/10.95 patches/replies, 8 ses-sion
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 90--90
 []|\TU/David(1)/m/n/10.95 עטיפה ב-\TU/TimesNewRoman(0)/m/n/10.95 \ar{…} \TU/David(1)/m/n/10.95 
 והפעלת
@@ -2169,7 +2184,7 @@ Here is how much of LuaTeX's memory you used:
    30 hlist, 2 vlist, 14 rule, 33 dir, 2 glue, 4 kern, 1 glyph, 2636 attribute, 
 70 glue_spec, 913 attribute_list, 2 write, 24 pdf_literal, 24 pdf_colorstack nod
 es
-   avail lists: 2:16473,3:1293,4:257,5:721,6:103,7:6519,8:67,9:632,10:108,11:275
+   avail lists: 2:16649,3:1293,4:257,5:721,6:103,7:6519,8:67,9:624,10:108,11:275
 
  63632 multiletter control sequences out of 65536+600000
  160 fonts using 93905375 bytes
@@ -2185,9 +2200,9 @@ fonts/cm/cmr10.pfb><<HOME>/AppData/Local/Programs/MiKTeX/fonts/type1/publ
 ic/amsfonts/cm/cmr8.pfb><<HOME>/AppData/Local/Programs/MiKTeX/fonts/type1
 /public/amsfonts/cm/cmsy10.pfb><<HOME>/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main.pdf (27 pages, 14559917 bytes).
+Output written on main.pdf (27 pages, 14560050 bytes).
 
-PDF statistics: 671 PDF objects out of 1000 (max. 8388607)
+PDF statistics: 672 PDF objects out of 1000 (max. 8388607)
  151 named destinations out of 1000 (max. 1048576)
  712 words of extra memory for PDF output out of 10000 (max. 100000000)
 

@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary
 
-A comprehensive pre-fix audit was conducted on the seeded error test fixture (prototype/error_test/) designed to validate RTLShield's automated detection and repair pipeline. Three intentional defects were audited using RTLShield's Antigravity QA Skills (idi-typography-qa, latex-build-layout-qa, citation-verifier, and isual-pdf-audit).
+A comprehensive pre-fix audit was conducted on the seeded error test fixture (prototype/error_test/) designed to validate RTLShield's automated detection and repair pipeline. Three intentional defects were audited using RTLShield's Antigravity QA Skills (BiDi-typography-qa, latex-build-layout-qa, citation-verifier, and visual-pdf-audit).
 
 All three seeded defects were conclusively identified, mapped, and cataloged:
 1. **DEF-SEED-001 (Major):** Unwrapped inline English technical identifier and file path/line number inside Hebrew RTL prose causing severe BiDi punctuation, hyphen, and parenthesis mirroring.
@@ -28,8 +28,8 @@ All three seeded defects were conclusively identified, mapped, and cataloged:
 
 | Defect ID | Category | Severity | File & Location | Status | QA Skill Detected |
 |---|---|---|---|---|---|
-| DEF-SEED-001 | idi_isolation / punctuation_mirroring | Major | prototype/error_test/error_test.tex Line 23 (Page 1) | OPEN | idi-typography-qa, isual-pdf-audit |
-| DEF-SEED-002 | rabic_shaping / ont_fallback | Critical | prototype/error_test/error_test.tex Line 26 (Page 1) | OPEN | idi-typography-qa, isual-pdf-audit |
+| DEF-SEED-001 | BiDi_isolation / punctuation_mirroring | Major | prototype/error_test/error_test.tex Line 23 (Page 1) | OPEN | BiDi-typography-qa, visual-pdf-audit |
+| DEF-SEED-002 | Arabic_shaping / Font_fallback | Critical | prototype/error_test/error_test.tex Line 26 (Page 1) | OPEN | BiDi-typography-qa, visual-pdf-audit |
 | DEF-SEED-003 | unresolved_citation | Critical | prototype/error_test/error_test.tex Line 29 / error_test_refs.bib | OPEN | citation-verifier, latex-build-layout-qa |
 
 ---
@@ -39,7 +39,7 @@ All three seeded defects were conclusively identified, mapped, and cataloged:
 #### DEF-SEED-001: BiDi Unisolated Inline LTR Token & File Path
 - **Defect ID:** DEF-SEED-001
 - **Error Origin:** seeded_test
-- **Category:** idi_isolation / punctuation_mirroring
+- **Category:** BiDi_isolation / punctuation_mirroring
 - **Severity:** Major
 - **Location:** prototype/error_test/error_test.tex, Line 23; error_test.pdf Page 1.
 - **Evidence:**
@@ -47,7 +47,7 @@ All three seeded defects were conclusively identified, mapped, and cataloged:
     ``latex
     RTLShield-Engine v2.4 (beta-1) בקובץ ההגדרות config/bidi-rules.yaml:42 בתוך משפט עברי
     ``
-  - Visual Render (error_test_before_p2.png): Under the surrounding Hebrew RTL paragraph direction, the unwrapped tokens undergo bidirectional reordering. The parentheses (beta-1) invert their logical ordering and attachment relative to 2.4, while the file path config/bidi-rules.yaml:42 displays mirrored colon and slash directionality relative to the Hebrew context.
+  - Visual Render (error_test_before_p2.png): Under the surrounding Hebrew RTL paragraph direction, the unwrapped tokens undergo bidirectional reordering. The parentheses (beta-1) invert their logical ordering and attachment relative to v2.4, while the file path config/bidi-rules.yaml:42 displays mirrored colon and slash directionality relative to the Hebrew context.
 - **Recommended Fix:** Wrap the inline English identifier in \en{\mbox{RTLShield-Engine v2.4 (beta-1)}} and the file path in \en{\texttt{\mbox{config/bidi-rules.yaml:42}}} to enforce strict directional isolation and prevent hyphenation/mirroring anomalies.
 
 ---
@@ -55,7 +55,7 @@ All three seeded defects were conclusively identified, mapped, and cataloged:
 #### DEF-SEED-002: Unisolated Arabic Phrase in Hebrew RTL Context
 - **Defect ID:** DEF-SEED-002
 - **Error Origin:** seeded_test
-- **Category:** rabic_shaping / ont_fallback
+- **Category:** Arabic_shaping / Font_fallback
 - **Severity:** Critical
 - **Location:** prototype/error_test/error_test.tex, Line 26; error_test.pdf Page 1.
 - **Evidence:**
@@ -86,6 +86,6 @@ All three seeded defects were conclusively identified, mapped, and cataloged:
 
 ## 3. QA Skill Coverage & Detection Gap Analysis
 
-- **idi-typography-qa:** Successfully captured DEF-SEED-001 and DEF-SEED-002. Both unwrapped Latin runs and missing \ar{...} tags violate BiDi isolation rules.
+- **BiDi-typography-qa:** Successfully captured DEF-SEED-001 and DEF-SEED-002. Both unwrapped Latin runs and missing \ar{...} tags violate BiDi isolation rules.
 - **citation-verifier & latex-build-layout-qa:** Successfully identified DEF-SEED-003 from Biber logs (error_test_before.blg) and LaTeX build warnings.
 - **Detection Gap Assessment:** None. All three seeded failure modes are cleanly detectable via the established Antigravity QA Skills.

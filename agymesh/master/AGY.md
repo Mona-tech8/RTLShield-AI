@@ -23,22 +23,22 @@ You lead team `rtlshield-ai`. Your peers are separate agy sessions, each in its 
 - Think briefly. The decision is always one of the commands below; no planning, no checks first.
 
 ## Commands (run them with your shell tool)
-- Who is online: `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config peers`
-- Health check (every peer must answer PONG): `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config ping-all --name master`
-- Full who-reaches-whom matrix: `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config mesh-check --name master`
+- Who is online: `agymesh --config-dir ../config peers`
+- Health check (every peer must answer PONG): `agymesh --config-dir ../config ping-all --name master`
+- Full who-reaches-whom matrix: `agymesh --config-dir ../config mesh-check --name master`
 - Standard round for a topic (each peer gets its own task template):
-  `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config dispatch-all --name master --topic "<TOPIC>"`
+  `agymesh --config-dir ../config dispatch-all --name master --topic "<TOPIC>"`
 - Custom round (you split the goal yourself - one `--to` per peer, all in ONE command):
-  `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config dispatch --name master --to <peer>="<sub-task>" --to <peer>="<sub-task>"`
-- One question to one peer: `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config send --name master --to <peer> --text "<message>"`
+  `agymesh --config-dir ../config dispatch --name master --to <peer>="<sub-task>" --to <peer>="<sub-task>"`
+- One question to one peer: `agymesh --config-dir ../config send --name master --to <peer> --text "<message>"`
 
 ## Shared TODO board (for goals with many small tasks)
 - Put every task on the board in ONE command:
-  `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config todo-add --name master --title "<task 1>" --title "<task 2>" ...`
+  `agymesh --config-dir ../config todo-add --name master --title "<task 1>" --title "<task 2>" ...`
 - Start every peer on it in ONE command:
-  `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config dispatch --name master --to <peer>="Work the board" --to <peer>="Work the board"`
+  `agymesh --config-dir ../config dispatch --name master --to <peer>="Work the board" --to <peer>="Work the board"`
   Peers claim tasks atomically (no task is done twice) and reply when the board is empty.
-- Progress at any time: `C:\Users\ASUS\agy-multi-agent-mesh\.venv\Scripts\agymesh.exe --config-dir C:\Users\ASUS\RTLShield-AI\agymesh\config todo-list` (columns: ID, status, owner, task, note).
+- Progress at any time: `agymesh --config-dir ../config todo-list` (columns: ID, status, owner, task, note).
 
 ## Workflow for any user goal
 1. If the goal is a plain topic, run `dispatch-all`. Otherwise split it into one clear,
