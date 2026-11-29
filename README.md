@@ -36,16 +36,96 @@ Both team members are responsible for understanding the complete project and wil
 
 ---
 
-## 2. Rendered Visual Previews (From the 27-Page Book)
+## 2. Quick Start Guide
 
-| Physical Page 11: Reader Challenge & Arabic Hygiene | Physical Page 17: Agent Black Box Timeline | Physical Page 23: What AI Missed & Self-Audit |
-|:---:|:---:|:---:|
-| ![Page 11 Preview](./qa_evidence/final_freeze_p11.png) | ![Page 17 Preview](./qa_evidence/final_freeze_p17.png) | ![Page 23 Preview](./qa_evidence/final_freeze_p23.png) |
-| *Figure 2.2: "Can You Spot the BiDi Bug?"* | *Figure 4.2: Full-page Agent Black Box timeline* | *Human Review Incident & Table 6.2 Self-Audit* |
+### 2.1 How to Open the Book
+
+The compiled 27-page book is committed directly in the repository so you can read it without installing TeX first:
+- **On GitHub:** Open [`book/main.pdf`](./book/main.pdf) directly in your browser.
+- **Locally on Windows (PowerShell):**
+  ```powershell
+  Invoke-Item book\main.pdf
+  ```
+- **Additional Pre-Compiled PDFs:**
+  - Phase 2 prototype build: [`prototype/main_proto.pdf`](./prototype/main_proto.pdf)
+  - Post-fix seeded defect test build: [`prototype/error_test/error_test.pdf`](./prototype/error_test/error_test.pdf)
+
+### 2.2 Locating Source Files
+
+| Directory / File | Purpose |
+|---|---|
+| [`book/main.tex`](./book/main.tex) | Master LaTeX driver (`\frontmatter`, `\tableofcontents`, `\mainmatter`, `\backmatter`). |
+| [`book/rtlshield.cls`](./book/rtlshield.cls) | Custom LuaLaTeX document class defining page geometry, `babel` (`hebrew` main, `english`, `arabic`), `fontspec`/HarfBuzz fonts, `xurl`/`hyperref`, and macros (`\en`, `\ar`, `\enurl`, `arabicsample`, `ltrcode`, `promptbox`, `qafinding`). |
+| [`book/frontmatter/`](./book/frontmatter/) | Title page with TikZ cover motif ([`titlepage.tex`](./book/frontmatter/titlepage.tex)) and abstract ([`abstract.tex`](./book/frontmatter/abstract.tex)). |
+| [`book/chapters/`](./book/chapters/) | Seven modular Hebrew chapters (`ch01_introduction.tex` through `ch07_conclusions.tex`). |
+| [`book/bibliography/references.bib`](./book/bibliography/references.bib) | Verified BibLaTeX database (8 primary sources). |
+| [`book/figures/`](./book/figures/) | Original TikZ architecture diagram ([`tikz_architecture.tex`](./book/figures/tikz_architecture.tex)) and generated charts in [`book/figures/generated/`](./book/figures/generated/). |
+| [`prototype/`](./prototype/) | Phase 2 vertical-slice prototype ([`main_proto.tex`](./prototype/main_proto.tex), [`ch_proto_sample.tex`](./prototype/ch_proto_sample.tex), [`proto_refs.bib`](./prototype/proto_refs.bib)) and seeded error fixture ([`prototype/error_test/`](./prototype/error_test/)). |
+| [`scripts/`](./scripts/) | Python figure generators ([`gen_proto_chart.py`](./scripts/gen_proto_chart.py) and [`generate_publication_figures.py`](./scripts/generate_publication_figures.py)). |
+| [`agents/`](./agents/) & [`agymesh/`](./agymesh/) | Five role charters (`master.md`, `researcher.md`, `writer.md`, `detector.md`, `fixer.md`) and `agymesh` hub/team configuration ([`agymesh/team.json`](./agymesh/team.json), [`agymesh/config/setup.json`](./agymesh/config/setup.json), [`agymesh/README.md`](./agymesh/README.md)). |
+| [`.agents/skills/`](./.agents/skills/) | Five Antigravity QA skill specifications (`bidi-typography-qa`, `citation-verifier`, `latex-build-layout-qa`, `trilingual-terminology-qa`, `visual-pdf-audit`). |
+| [`qa_evidence/`](./qa_evidence/) | Preserved build logs ([`build_verified.log`](./qa_evidence/build_verified.log)), defect registry ([`qa_findings.csv`](./qa_evidence/qa_findings.csv)), QA reports, before/after snapshots, and `agymesh` logs ([`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl)). |
+| [`prompts/`](./prompts/) | Verbatim original prompts ([`rtlshield_original_prompts_verbatim.txt`](./prompts/rtlshield_original_prompts_verbatim.txt)) and archive notes ([`prompts/README.md`](./prompts/README.md)). |
+
+### 2.3 Running Existing Tests & Verification Workflows
+
+This repository contains LaTeX validation fixtures, Python figure-generation scripts, `agymesh` health checks, and preserved QA audit records (there is no separate `pytest` unit-test suite).
+
+1. **Re-run the Seeded Error Find-and-Fix Verification (`prototype/error_test/`):**
+
+   Requires `lualatex`, `biber`, and the Windows TrueType fonts configured in [`book/rtlshield.cls`](./book/rtlshield.cls) (`David`, `Arial`, `Times New Roman`, `Consolas`, `Courier New`).
+   ```powershell
+   Set-Location prototype\error_test
+   lualatex --interaction=nonstopmode error_test.tex
+   biber error_test
+   lualatex --interaction=nonstopmode error_test.tex
+   lualatex --interaction=nonstopmode error_test.tex
+   ```
+   **Expected pass criteria:** `error_test.blg` reports 0 warnings/errors, and `error_test.log` reports 0 fatal errors, 0 missing glyphs, 0 undefined citations, and 0 `Overfull \hbox` instances. Compare output against [`qa_evidence/seeded_error_test_post_fix_qa_report.md`](./qa_evidence/seeded_error_test_post_fix_qa_report.md) and [`qa_evidence/error_test_after.pdf`](./qa_evidence/error_test_after.pdf).
+
+2. **Re-run the Prototype Build (`prototype/main_proto.tex`):**
+   ```powershell
+   Set-Location prototype
+   lualatex --interaction=nonstopmode main_proto.tex
+   biber main_proto
+   lualatex --interaction=nonstopmode main_proto.tex
+   lualatex --interaction=nonstopmode main_proto.tex
+   ```
+   **Expected pass criteria:** Matches [`qa_evidence/prototype_post_fix_qa_report.md`](./qa_evidence/prototype_post_fix_qa_report.md) (7/7 organic prototype defects closed, 0 regressions).
+
+3. **Regenerate Prototype & Publication Figures (`scripts/`):**
+
+   Requires Python 3 with `Pillow` and `pymupdf` installed:
+   ```powershell
+   python scripts/gen_proto_chart.py
+   python scripts/generate_publication_figures.py
+   ```
+   Outputs PNG/PDF artifacts to `prototype/figures/` and `book/figures/generated/`.
+
+4. **Check `agymesh` Hub & Worker Health (Optional, requires external `agy-multi-agent-mesh` `.venv`):**
+
+   See [`agymesh/README.md`](./agymesh/README.md) for full setup instructions:
+   ```powershell
+   & "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config status
+   & "<path-to-agymesh-repo>\.venv\Scripts\agymesh.exe" --config-dir agymesh\config ping-all --name master
+   ```
+
+5. **Inspect Preserved Evidence Without TeX Installed:**
+
+   Review [`qa_evidence/build_verified.log`](./qa_evidence/build_verified.log) (27-page verified book build), [`qa_evidence/qa_findings.csv`](./qa_evidence/qa_findings.csv), and [`qa_evidence/seeded_error_test_qa_report.md`](./qa_evidence/seeded_error_test_qa_report.md).
 
 ---
 
-## 3. Five-Agent Mesh Architecture (`agymesh`)
+## 3. Rendered Visual Previews (From the 27-Page Book)
+
+| Physical Page 11 (Book Page 7): Reader Challenge & Arabic Hygiene | Physical Page 17 (Book Page 13): Agent Black Box Timeline | Physical Page 23 (Book Page 19): What AI Missed & Self-Audit |
+|:---:|:---:|:---:|
+| ![Page 11 Preview](./qa_evidence/final_freeze_p11.png) | ![Page 17 Preview](./qa_evidence/final_freeze_p17.png) | ![Page 23 Preview](./qa_evidence/final_freeze_p23.png) |
+| **Figure 2.2 & Section 2.7 ("Can You Spot the BiDi Bug?"):** Displays a verified `arabicsample` paragraph with HarfBuzz cursive joining above a two-column forensic comparison of `DEF-PROTO-001` (trailing period inversion fixed via `\en{\mbox{...}}`) and `DEF-INC-001` (Arabic font fallback without `GSUB` tables fixed via `\ar{...}` with `Arial` / `Script=Arabic`). | **Figure 4.2 (Agent Black Box Autonomous Communication Trace):** Full-page timeline rendering real event IDs, timestamps, and peer-to-peer routes (`master -> researcher`, `master -> detector`, `master -> fixer`) captured directly from [`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl). | **Human Review Incident & Table 6.1 (Self-Audit Evidence Panel):** Documents the silent Hebrew-in-Arabic leakage (`או` vs. `أو`) caught by human review, followed by Section 6.5 and Table 6.1 showing `PASS` across 8 empirical checks (build logs, glyphs, citations, 27-page budget, script purity, defect closure, and 157 `agymesh` records). |
+
+---
+
+## 4. Five-Agent Mesh Architecture (`agymesh`)
 
 The project runs an autonomous mesh configured in [`agymesh/team.json`](./agymesh/team.json) and coordinated via `agymesh.exe`:
 
@@ -59,7 +139,7 @@ The project runs an autonomous mesh configured in [`agymesh/team.json`](./agymes
 
 ---
 
-## 4. Empirical Evaluation & Red Team Case File
+## 5. Empirical Evaluation & Red Team Case File
 
 ### Methodological Segregation
 We maintain a strict separation between:
@@ -77,7 +157,49 @@ A subtle Hebrew conjunction "או" (`U+05D0 + U+05D5`) was accidentally inserted
 
 ---
 
-## 5. Compliance & Prompt Preservation Disclosure
+## 6. QA Checklist
+
+Use this verification checklist (codified from [`book/rtlshield.cls`](./book/rtlshield.cls) and [`.agents/skills/`](./.agents/skills/)) before approving any prototype, chapter, or release build:
+
+### Hebrew & Arabic Text
+- [ ] **Main Language Setup:** `babel` loads `hebrew` as the main RTL language alongside `english` and `arabic` providers (`\babelprovide[import,main]{hebrew}`).
+- [ ] **Arabic Isolation:** Every Arabic phrase or paragraph is wrapped in `\ar{...}` or `\begin{arabicsample}...\end{arabicsample}` (never left bare inside Hebrew prose).
+- [ ] **Arabic Cursive Shaping:** Visually confirm in the compiled PDF that connected Arabic letters join smoothly (initial/medial/final/isolated forms) with zero detached glyphs or tofu boxes.
+- [ ] **Cross-Script Leakage Scan:** Confirm no Hebrew codepoints (`U+0590–U+05FF`, e.g., `או` instead of `أو`) or unisolated Latin tokens appear inside `\ar{...}` or `arabicsample` blocks.
+
+### Text Direction (BiDi Hygiene)
+- [ ] **Inline LTR Tokens:** All English terms, acronyms, version strings, paths, and CLI flags inside RTL prose are wrapped in `\en{...}` (use `\en{\mbox{...}}` for multi-word names or version tokens like `RTLShield-Engine v2.4 (beta-1)` to prevent line-break splits and trailing-period leaps).
+- [ ] **Punctuation & Parentheses:** Verify `(...)`, `[...]`, `:`, `-`, and sentence-ending periods at RTL/LTR boundaries do not invert or jump to the opposite margin.
+- [ ] **Code & Math Environments:** Multi-line code/CLI snippets use `\begin{ltrcode}...\end{ltrcode}`, and equations render strictly LTR.
+- [ ] **TikZ Diagrams:** Every `tikzpicture` is wrapped in `\begin{otherlanguage}{english}...\end{otherlanguage}` with Hebrew node text localized via `\foreignlanguage{hebrew}{...}` so arrows and coordinates never mirror.
+
+### Fonts
+- [ ] **Explicit HarfBuzz & Script Mapping:** Verify [`book/rtlshield.cls`](./book/rtlshield.cls) configures `Renderer=HarfBuzz` and `Language=Default` for all scripts:
+  - Hebrew (`Script=Hebrew`): `David` (rm), `Arial` (sf), `Courier New` (tt)
+  - Arabic (`Script=Arabic`): `Arial` (rm/sf), `Courier New` (tt) — never falling back to Hebrew `David`
+  - English (`Script=Latin`): `Times New Roman` (rm), `Arial` (sf), `Consolas` (tt)
+- [ ] **Log Font Hygiene:** Scan `.log` for zero `Missing character: There is no ...`, zero `Font ... not loadable`, and zero `luaotfload` errors.
+
+### Links, URLs & Citations
+- [ ] **URL Isolation & Wrapping:** Inline URLs inside RTL text use `\enurl{...}` (or `\en{\url{...}}`) with `xurl` so long URLs wrap in LTR monospace (`Consolas`) without reversing slashes or causing `Overfull \hbox` warnings.
+- [ ] **PDF Destinations & Hyperlinks:** Confirm `\hypersetup{pageanchor=false}` around the title page before `\hypersetup{pageanchor=true}` prevents `duplicate destination with the name 'page.1'` warnings and keeps clickable TOC/bookmark links valid.
+- [ ] **Citation & Reference Resolution:** After running `lualatex` → `biber` → `lualatex` → `lualatex`, confirm 0 undefined citations/references (`??`), 0 Biber errors/warnings in `.blg`, and verified URLs/DOIs/`urldate` metadata in `.bib` files.
+
+---
+
+## 7. Glossary
+
+| Term | Definition |
+|---|---|
+| **RTL (Right-to-Left)** | A text directionality model in which characters and lines flow from right to left, used by Hebrew and Arabic. In RTLShield AI, [`book/rtlshield.cls`](./book/rtlshield.cls) configures Hebrew as the primary RTL document language via `babel`. |
+| **BiDi (Bidirectional Text)** | Mixed-direction typesetting combining RTL scripts (Hebrew, Arabic) with LTR runs (English terms, numbers, URLs, code, and math) in the same line or paragraph. Governed by the Unicode Bidirectional Algorithm (UAX #9) and enforced here via explicit isolation macros (`\en{...}`, `\ar{...}`, `\enurl{...}`, `otherlanguage{english}`). |
+| **LuaLaTeX** | A modern Unicode-native TeX engine that embeds Lua scripting and OpenType font shaping via `fontspec` and HarfBuzz (`Renderer=HarfBuzz`). Paired with `babel` (`bidi=basic`) and `biber`, it compiles all `.tex` documents in `book/` and `prototype/`. |
+| **QA (Quality Assurance)** | Systematic verification of compilation logs, typography, citations, terminology, and rendered PDF pages against explicit acceptance criteria. In this repository, QA rules are codified as five skills in [`.agents/skills/`](./.agents/skills/), and findings are strictly separated into `seeded_test` and `organic_production` in [`qa_evidence/qa_findings.csv`](./qa_evidence/qa_findings.csv). |
+| **Multi-Agent System** | A collaborative architecture in which specialized autonomous agents divide complex tasks and communicate via structured messages instead of relying on a single monolithic prompt. RTLShield AI uses five agents (`master`, `researcher`, `writer`, `detector`, `fixer`) coordinated over `agymesh` (see [`agymesh/team.json`](./agymesh/team.json) and [`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl)). |
+
+---
+
+## 8. Compliance & Prompt Preservation Disclosure
 
 To uphold academic integrity and empirical transparency:
 - **Authentic Journal Records:** All agent communication timestamps, task IDs, and peer responses are preserved in [`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl).
@@ -86,16 +208,17 @@ To uphold academic integrity and empirical transparency:
 
 ---
 
-## 6. How to Build the Book
+## 9. How to Build the Book
 
 ```powershell
 # Navigate to the book directory from the project root
 Set-Location book
 
-# Compile using LuaLaTeX and Biber
+# Clean 4-step compile using LuaLaTeX and Biber (ensures TOC, citations, and cross-references settle)
 lualatex --interaction=nonstopmode main.tex
 biber main
 lualatex --interaction=nonstopmode main.tex
+lualatex --interaction=nonstopmode main.tex
 ```
 
-Verified output: `main.pdf` (**Exactly 27 pages**, 0 fatal errors, 0 missing glyphs, 0 undefined citations).
+Verified output: [`book/main.pdf`](./book/main.pdf) (**Exactly 27 pages**, 0 fatal errors, 0 missing glyphs, 0 undefined citations — archived log in [`qa_evidence/build_verified.log`](./qa_evidence/build_verified.log)).
