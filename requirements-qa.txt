@@ -1,0 +1,5 @@
+# Minimal dependencies for RTLShield AI automated QA checks and unit tests.
+# Note: scripts/gen_proto_chart.py and scripts/generate_publication_figures.py
+# additionally require Pillow and PyMuPDF (pymupdf) for figure rasterization.
+pypdf>=7.0.0
+pytest>=8.0.0

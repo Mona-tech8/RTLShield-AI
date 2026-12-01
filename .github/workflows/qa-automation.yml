@@ -1,0 +1,53 @@
+name: RTLShield AI QA Automation
+
+on:
+  push:
+    branches:
+      - master
+      - zainab-qa-automation
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  qa-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-qa.txt
+
+      - name: Install QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-qa.txt
+
+      - name: Run pytest unit and repository integration tests
+        run: python -m pytest -v
+
+      - name: Run unified QA checks
+        run: python scripts/run_qa_checks.py --all-docs --include-prototype
+
+      - name: Verify automated QA summary is current
+        run: python scripts/generate_qa_summary.py --check
+
+      - name: Publish QA summary to job summary
+        if: always()
+        run: |
+          if [ -f qa_evidence/automated_qa_summary.md ]; then
+            cat qa_evidence/automated_qa_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload automated QA summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlshield-automated-qa-summary
+          path: qa_evidence/automated_qa_summary.md
+          if-no-files-found: warn

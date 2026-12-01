@@ -61,15 +61,27 @@ The compiled 27-page book is committed directly in the repository so you can rea
 | [`book/bibliography/references.bib`](./book/bibliography/references.bib) | Verified BibLaTeX database (8 primary sources). |
 | [`book/figures/`](./book/figures/) | Original TikZ architecture diagram ([`tikz_architecture.tex`](./book/figures/tikz_architecture.tex)) and generated charts in [`book/figures/generated/`](./book/figures/generated/). |
 | [`prototype/`](./prototype/) | Phase 2 vertical-slice prototype ([`main_proto.tex`](./prototype/main_proto.tex), [`ch_proto_sample.tex`](./prototype/ch_proto_sample.tex), [`proto_refs.bib`](./prototype/proto_refs.bib)) and seeded error fixture ([`prototype/error_test/`](./prototype/error_test/)). |
-| [`scripts/`](./scripts/) | Python figure generators ([`gen_proto_chart.py`](./scripts/gen_proto_chart.py) and [`generate_publication_figures.py`](./scripts/generate_publication_figures.py)). |
+| [`scripts/`](./scripts/) | Python figure generators ([`gen_proto_chart.py`](./scripts/gen_proto_chart.py), [`generate_publication_figures.py`](./scripts/generate_publication_figures.py)) and automated QA validators ([`run_qa_checks.py`](./scripts/run_qa_checks.py), [`generate_qa_summary.py`](./scripts/generate_qa_summary.py), [`validate_readme_links.py`](./scripts/validate_readme_links.py), [`verify_project_structure.py`](./scripts/verify_project_structure.py), [`validate_final_pdf.py`](./scripts/validate_final_pdf.py), [`analyze_agent_journal.py`](./scripts/analyze_agent_journal.py), [`validate_unicode_bidi.py`](./scripts/validate_unicode_bidi.py)). |
+| [`tests/`](./tests/) | Automated `pytest` unit and repository integration suite covering all QA validators ([`requirements-qa.txt`](./requirements-qa.txt)). |
+| [`.github/`](./.github/) | GitHub Actions CI workflow ([`qa-automation.yml`](./.github/workflows/qa-automation.yml)) and RTL bug report issue template ([`rtl-bug-report.yml`](./.github/ISSUE_TEMPLATE/rtl-bug-report.yml)). |
 | [`agents/`](./agents/) & [`agymesh/`](./agymesh/) | Five role charters (`master.md`, `researcher.md`, `writer.md`, `detector.md`, `fixer.md`) and `agymesh` hub/team configuration ([`agymesh/team.json`](./agymesh/team.json), [`agymesh/config/setup.json`](./agymesh/config/setup.json), [`agymesh/README.md`](./agymesh/README.md)). |
 | [`.agents/skills/`](./.agents/skills/) | Five Antigravity QA skill specifications (`bidi-typography-qa`, `citation-verifier`, `latex-build-layout-qa`, `trilingual-terminology-qa`, `visual-pdf-audit`). |
-| [`qa_evidence/`](./qa_evidence/) | Preserved build logs ([`build_verified.log`](./qa_evidence/build_verified.log)), defect registry ([`qa_findings.csv`](./qa_evidence/qa_findings.csv)), QA reports, before/after snapshots, and `agymesh` logs ([`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl)). |
+| [`qa_evidence/`](./qa_evidence/) | Preserved build logs ([`build_verified.log`](./qa_evidence/build_verified.log)), defect registry ([`qa_findings.csv`](./qa_evidence/qa_findings.csv)), historical QA reports, automated summary ([`automated_qa_summary.md`](./qa_evidence/automated_qa_summary.md)), before/after snapshots, and `agymesh` logs ([`qa_evidence/agymesh_logs/journal.jsonl`](./qa_evidence/agymesh_logs/journal.jsonl)). |
 | [`prompts/`](./prompts/) | Verbatim original prompts ([`rtlshield_original_prompts_verbatim.txt`](./prompts/rtlshield_original_prompts_verbatim.txt)) and archive notes ([`prompts/README.md`](./prompts/README.md)). |
 
-### 2.3 Running Existing Tests & Verification Workflows
+### 2.3 Running Existing Tests & Automated QA Verification
 
-This repository contains LaTeX validation fixtures, Python figure-generation scripts, `agymesh` health checks, and preserved QA audit records (there is no separate `pytest` unit-test suite).
+This repository includes an automated Python QA suite (`scripts/` + `tests/`), GitHub Actions CI, LaTeX validation fixtures, Python figure-generation scripts, `agymesh` health checks, and preserved QA audit records.
+
+0. **Run Automated QA Checks & `pytest` Suite (Works Without TeX Installed):**
+
+   Install minimal QA dependencies (`pip install -r requirements-qa.txt`) and run:
+   ```powershell
+   python -m pytest -v
+   python scripts/run_qa_checks.py --all-docs --include-prototype
+   python scripts/generate_qa_summary.py --check
+   ```
+   Covers README/doc link validation, project structure & BibLaTeX key checks, final PDF (`book/main.pdf`) & `build_verified.log` verification, `agymesh` `journal.jsonl` analysis, Unicode/BiDi script-purity checks, and [`qa_evidence/automated_qa_summary.md`](./qa_evidence/automated_qa_summary.md) generation. Also runs automatically via [`.github/workflows/qa-automation.yml`](./.github/workflows/qa-automation.yml).
 
 1. **Re-run the Seeded Error Find-and-Fix Verification (`prototype/error_test/`):**
 

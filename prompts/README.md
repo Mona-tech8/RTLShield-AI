@@ -43,6 +43,16 @@ The original prompt entries within [`rtlshield_original_prompts_verbatim.txt`](.
 18. **Entry 18 (Lines 235–252):** Production book review; detailed physical page audit (equations, verbatim transcripts, bibliography URLs, paths) and QA Skill inventory correction.
 19. **Entry 19 (Lines 253–262):** Surgical correction pass; Chapter 2 Arabic glyph corrections, journal formatting, and bibliography URL wrapping.
 20. **Entry 20 (Lines 263–279):** Bibliography layout refinement; right-aligning Hebrew headers, RTL list alignment, and preserving LTR reference content.
+21. **Entry 21 (Lines 281–293):** Documentation improvement on `zainab-documentation`; adding Quick Start Guide, Glossary, QA Checklist, and image captions to `README.md`.
+22. **Entry 22 (Lines 295–303):** Final review of `README.md` documentation changes and read-only Git checks on `zainab-documentation`.
+23. **Entry 23 (Lines 305–311):** Staging `README.md` and committing documentation updates on `zainab-documentation`.
+24. **Entry 24 (Lines 313–322):** Verifying GitHub remote/account (`zainabmresat-cloud`) and pushing `zainab-documentation` for PR creation.
+25. **Entry 25 (Lines 324–348):** Read-only technical audit of `zainab-qa-automation` for 9 planned QA automation capabilities.
+26. **Entry 26 (Lines 350–388):** Initial QA automation implementation directive (`scripts/qa/`, `pypdf`, `pytest`, GitHub Actions, RTL issue template).
+27. **Entry 27 (Lines 390–414):** Scoped QA automation planning directive on `zainab-qa-automation` avoiding duplication and preserving existing evidence.
+28. **Entry 28 (Lines 416–443):** Implementation directive for QA validators, automated summary generator, unified runner, `pytest` suite, CI workflow, issue template, and `README.md` documentation.
+29. **Entry 29 (Lines 445–459):** Final technical verification directive across unit tests, individual QA scripts, unified runner, negative input checks, CI workflow, and Git diff status.
+30. **Entry 30 (Lines 461–470):** Concise verification summary directive reporting exact executed unit test counts, script results, exit codes, and workflow review status.
 
 ---
 
