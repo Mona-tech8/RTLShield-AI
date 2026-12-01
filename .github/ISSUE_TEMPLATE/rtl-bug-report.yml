@@ -1,0 +1,102 @@
+name: RTL / BiDi Typography Bug Report
+description: Report a Hebrew RTL, Arabic HarfBuzz shaping, English LTR/BiDi, TikZ, citation, or LuaLaTeX build defect in RTLShield AI.
+title: "[RTL Bug]: "
+labels:
+  - bug
+  - rtl-bidi
+  - qa
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an RTL/BiDi or LuaLaTeX QA issue in **RTLShield AI**.
+        Please align metadata with `.agents/skills/` and `qa_evidence/qa_findings.csv` (`organic_production` vs `seeded_test`).
+
+  - type: dropdown
+    id: error_origin
+    attributes:
+      label: Defect Origin (`error_origin`)
+      description: Keep organic book/prototype defects strictly separated from seeded validation tests.
+      options:
+        - organic_production
+        - seeded_test
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_script
+    attributes:
+      label: Affected Script or Subsystem
+      options:
+        - Hebrew RTL
+        - Arabic HarfBuzz (cursive shaping / font boundary)
+        - English LTR / Code / URL inside RTL
+        - Mixed BiDi Punctuation / Parentheses / Numerals
+        - TikZ Diagram / Mathematical Equation / Table
+        - LuaLaTeX Build / Biber Citations
+    validations:
+      required: true
+
+  - type: dropdown
+    id: qa_category
+    attributes:
+      label: QA Skill Category
+      options:
+        - bidi_isolation
+        - arabic_shaping
+        - punctuation_mirroring
+        - tikz_direction
+        - math_direction
+        - build_error
+        - missing_glyph
+        - undefined_ref
+        - overfull_box
+        - unverified_source
+        - terminology_inconsistency
+        - visual_audit
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (Chapter 5/6 Quality Model)
+      options:
+        - Critical (w=3.0)
+        - Major (w=1.5)
+        - Minor (w=0.5)
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: File / Chapter & Line or Page
+      description: Relative repository path, line number, and PDF page number if rendered.
+      placeholder: "e.g., book/chapters/ch02_bidi_typography.tex (Line 113, Page 11)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal LaTeX Snippet & Unicode Codepoints
+      description: Include the offending LaTeX source and relevant Unicode codepoints (e.g., U+05D0 vs U+0623).
+      render: latex
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Rendering Behavior
+      description: Describe the expected RTL/LTR/HarfBuzz output and what actually occurred.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Build Log Excerpt / Screenshot / Fix Recommendation
+      description: Paste relevant `.log` / `.blg` lines, attach screenshots, or suggest a minimal surgical patch.
+      render: text

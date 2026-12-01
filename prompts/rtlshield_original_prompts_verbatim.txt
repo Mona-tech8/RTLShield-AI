@@ -277,3 +277,194 @@ Do not change bibliography content, citations, chapter text, equations, diagrams
 Apply minimal LaTeX changes, rebuild using LuaLaTeX and Biber, and have Detector visually inspect the bibliography page.
 
 Keep the complete book within 25–30 pages. Report the exact source changes and final page count.
+___
+Review the existing RTLShield-AI repository and improve its documentation on the current zainab-documentation branch.
+
+1. Add a Quick Start Guide to README.md explaining how to open the book, locate source files, and run existing tests.
+2. Add a glossary explaining RTL, BiDi, LuaLaTeX, QA, and Multi-Agent System.
+3. Add a QA Checklist covering Hebrew and Arabic text, text direction, fonts, and links.
+4. Add meaningful captions below existing README images.
+
+Use English and verify all instructions against the actual repository files.
+
+Do not modify original prompts, historical QA results, or existing source code.
+
+Do not commit, push, or merge yet.
+Show me a summary of the changes for review.
+___
+Perform a final review of the README.md changes.
+
+Verify that all four requested documentation improvements are complete and accurate.
+
+Run git diff --check, git diff --stat, git status, git branch --show-current, git config user.name, and git config user.email.
+
+Confirm that no original prompts, source code, or historical QA results were modified.
+
+Do not commit, push, or merge yet. Report the results in English.
+___
+Stage only README.md and create a Git commit on the zainab-documentation branch with the message:
+
+docs: add quick start guide, glossary, QA checklist and image captions
+
+Verify the commit author, email, commit hash, and git status.
+
+Do not push or merge yet.
+___
+Verify the GitHub remote URL and authenticated GitHub account.
+
+The authenticated GitHub account must be zainabmresat-cloud.
+
+If authentication is confirmed, push the zainab-documentation branch to origin.
+
+If authentication is missing or uses a different account, stop and ask me to authenticate.
+
+Do not merge or modify any files.
+Report the push result and the Pull Request creation URL.
+___
+Inspect the RTLShield-AI repository on the current branch `zainab-qa-automation`.
+
+Perform a read-only technical audit before making any changes.
+
+Check whether the following features already exist:
+
+1. Automated README link validation.
+2. Automated project structure verification.
+3. Final PDF validation.
+4. Agent communication journal analysis.
+5. Unicode and bidirectional text validation.
+6. Automated unit tests.
+7. Automatic QA summary generation.
+8. GitHub Actions for automated quality checks.
+9. RTL bug report issue template.
+
+Identify existing implementations, missing features, relevant file paths, dependencies, and technical limitations.
+
+Recommend a practical implementation plan that avoids duplication and preserves the original project.
+
+Do not modify any files, original prompts, historical QA results, final PDF, or agent journals.
+
+Do not create commits, push changes, or merge anything yet.
+
+Report your findings in English.
+___
+Proceed with the technical implementation based on your audit and recommended plan.
+
+Implement the missing QA automation features without duplicating existing functionality:
+
+- Automated README local link validation.
+- Project structure verification.
+- Final PDF validation using pypdf.
+- Agent journal analysis using real journal data.
+- Unicode and BiDi validation, distinguishing legitimate RTL characters from actual defects.
+- Automated QA summary generation.
+- A unified QA runner with meaningful exit codes.
+- Comprehensive pytest unit tests, including positive and negative test cases.
+- GitHub Actions workflow for automated QA checks.
+- Structured RTL bug report issue template.
+
+Requirements:
+
+1. Organize the new Python scripts under scripts/qa/.
+2. Document all required Python dependencies.
+3. Derive validation criteria from actual repository files and documented assignment requirements. Do not invent page-count requirements.
+4. Run all new scripts and unit tests locally.
+5. Fix defects in the new implementation and rerun the tests.
+6. Report actual PASS, FAIL, WARNING, and NOT RUN results accurately.
+7. Keep generated QA reports separate from historical evidence.
+8. Update README.md minimally with instructions for running the new tools.
+9. Preserve the final book, original prompts, existing source files, historical QA evidence, and agent communication journals.
+10. Do not fabricate test results, journal entries, or prompts.
+11. Verify that all changes remain on the zainab-qa-automation branch.
+
+At the end, report:
+- Created and modified files.
+- Implemented functionality.
+- Actual test results.
+- Remaining limitations.
+- Git status and diff statistics.
+
+Do not commit, push, or merge yet.
+
+Respond in English.
+___
+Work exclusively inside C:\Users\ragha\RTLShield-AI on the existing zainab-qa-automation branch.
+
+Inspect the repository and identify existing QA and automation functionality to avoid duplication.
+
+Prepare an implementation plan for:
+
+1. Automated README link validation.
+2. Project structure verification.
+3. Final PDF validation.
+4. Agent communication journal analysis.
+5. Unicode and BiDi validation.
+6. Automated unit tests.
+7. Automated QA summary generation.
+8. GitHub Actions integration.
+9. RTL bug report issue template.
+
+Use actual repository files and assignment requirements. Do not invent test results or requirements.
+
+Preserve the final book, original prompts, historical QA reports, and agent communication logs.
+
+Report existing functionality, proposed new files, dependencies, and implementation steps.
+
+Do not modify files, commit, push, or merge yet. Wait for my approval.
+
+Respond in English.
+___
+Proceed with the implementation of the proposed QA automation plan on the existing zainab-qa-automation branch.
+
+Implement the following features where equivalent functionality does not already exist:
+
+- Automated README link checker.
+- Project structure verification.
+- Final PDF validation.
+- Agent journal analysis.
+- Unicode and BiDi validation.
+- Automated QA summary generation.
+- Unified QA runner.
+- Unit tests using pytest.
+- GitHub Actions workflow.
+- RTL bug report issue template.
+
+Run the implemented scripts and unit tests using real repository data. Include positive and negative test cases.
+
+Report actual PASS/FAIL results, missing dependencies, and any remaining limitations.
+
+Preserve the original book, PDF, prompts, historical QA reports, and agent communication logs.
+
+Update README.md only where necessary to document the new automation features.
+
+Do not fabricate results or modify historical evidence.
+
+Do not commit, push, or merge yet.
+
+Respond in English.
+___
+Perform a final technical verification of all newly implemented QA automation features.
+
+- Run all unit tests and report the actual results.
+- Run every new QA script individually.
+- Run the unified QA runner.
+- Verify that invalid inputs and missing files are correctly detected.
+- Review the GitHub Actions workflow configuration.
+- Run git status, git diff --stat, and git diff --check.
+- Confirm that the original book, PDF, prompts, historical QA reports, and agent journal remain unchanged.
+- Report all modified and newly created files.
+- Clearly distinguish successful tests, failed tests, and tests that could not be executed.
+
+Do not commit, push, or merge yet.
+
+Respond in English.
+___
+Provide a concise verification summary of the completed QA automation implementation.
+
+Include:
+- Total unit tests executed, passed, failed, and skipped.
+- Actual PASS/FAIL results for each QA script.
+- Unified QA runner exit code.
+- Any warnings or remaining limitations.
+- Whether the GitHub Actions workflow was actually executed or only reviewed locally.
+
+Use only real execution results. Do not modify any files, commit, push, or merge.
